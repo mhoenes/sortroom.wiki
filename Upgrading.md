@@ -1,0 +1,23 @@
+Sortroom is in beta. A new **minor** version (e.g. 0.11 → 0.12) can change settings, files or the HTTP API in a way that needs action after the update. Every such change is listed here, newest first. **Patch** versions (e.g. 0.12.0 → 0.12.1) need nothing.
+
+To update: `docker compose pull && docker compose up -d`. To stay on a version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.12` in `.env`.
+
+## To 0.12
+
+Nothing to do. New:
+- **Sign-in with Google and Microsoft (OAuth).**
+  - Microsoft (Outlook.com, Microsoft 365) no longer accepts passwords for IMAP. Switch those mailboxes to *Microsoft (OAuth)* under Settings → Login. See [[Outlook and Microsoft 365]].
+  - Gmail can use *Google (OAuth)* instead of an app password. See [[Gmail]].
+- **Add mailbox** starts with the type of mailbox.
+
+## To 0.11
+
+Nothing to do. The log is reconciled with the mailbox once a day by default (Settings → Schedule).
+
+## To 0.10
+
+Logins and the API key are no longer read from `.env`.
+1. After the update, enter the API key under Global settings, and each mailbox's user and password in its Settings.
+2. Then delete `IMAP_*` and `CLASSIFIER_API_KEY` from `.env`.
+
+Until then runs stop with "not set: …".

@@ -1,0 +1,71 @@
+## How the model decides
+
+1. **Which mail.** Sortroom looks at mail in the inbox from the last `lookback_days` (7) that isn't in the mailbox's log yet and arrived at least `min_age_hours` ago:
+   - The waiting time is 24 hours with the standard categories; 0 sorts at once.
+   - With **Sort read mails at once**, mail you already read doesn't wait.
+2. **What it sends.** In one request the model gets sender, recipient, subject, attachment names, whether it is a mailing list, and up to 3000 characters of the cleaned text.
+3. **What it answers.** Which category fits and how sure it is, and whether the mail needs action from you. For categories with expiry tracking it also answers whether the mail is a time-limited offer and when it ends. The model can only choose among your categories.
+4. **Moving.** Confidence ≥ `min_confidence` (0.70) moves the mail to the category's folder. Below that it stays in the inbox and shows up under *To review*.
+5. **Starring.** "Needs action" ≥ 0.80 in a category with **Star when action is needed**, or a category with **Always star**, flags the mail.
+6. **Read state.** Mail is read with `BODY.PEEK`, so unread mail stays unread.
+
+`max_per_run` (200) caps the model requests per run, which limits the cost if a lot of mail arrives at once. With the default model on OpenRouter a mail costs roughly $0.00002.
+
+## Standard categories
+
+**Add mailbox** offers the same twelve categories in English and in German. Only keys and folders differ; the descriptions the model reads are English in both. The English names follow Gmail's tabs where they overlap.
+
+| Key (en / de) | Folder (en / de) | Notes |
+|---|---|---|
+| finance / finanzen | INBOX/Finance / INBOX/Finanzen | routine bills, receipts, statements |
+| purchases / bestellungen | INBOX/Purchases / INBOX/Bestellungen | |
+| travel / reisen | INBOX/Travel / INBOX/Reisen | travel only |
+| appointments / termine | INBOX/Appointments / INBOX/Termine | booked events and appointments |
+| documents / unterlagen | INBOX/Documents / INBOX/Unterlagen | to keep for years: contracts, official letters, tax certificates |
+| promotions / werbung | INBOX/Promotions / INBOX/Werbung | expiry tracking; expired offers → …/Expired, …/Abgelaufen |
+| updates / benachrichtigungen | INBOX/Updates / INBOX/Benachrichtigungen | |
+| portal | – (inbox) | "new document in your customer portal" notices |
+| personal / persoenlich | – (inbox) | |
+| security / sicherheit | – (inbox) | always starred |
+| suspicious / verdaechtig | INBOX/Suspicious / INBOX/Verdächtig | phishing and scams, never starred |
+| other / sonstiges | – (inbox) | |
+
+For Gmail the folders are top-level labels (`Promotions`, not `INBOX/Promotions`).
+
+## Writing good descriptions
+
+The description is all the model knows about a category.
+
+- **Explain it like to a person.** Write what belongs in the folder, and what doesn't when it is easily confused with another category. For example: "Not advertising for events", "travel only".
+- **Keep the text in English**, even in a German mailbox. The standard descriptions do that.
+- **Test before saving.** **Test with the model** on the Categories page classifies the category's last 10 mails and 15 others with the draft description, and shows what would change. Nothing is moved or saved, and it costs a fraction of a cent.
+- **Find weak spots.** Mails under *To review*, and mails you move by hand, show where a description is too vague.
+
+Categories can be added, renamed or deleted freely. Renaming a key keeps the log in line (see [[Schedule and maintenance]]).
+
+## Sender rules
+
+- **Order.** Sender rules are checked before the model, in order. The first whose text is part of the sender address (case-insensitive) decides.
+- **Actions.** **Leave in the inbox** keeps the mail untouched. A category moves it to that category's folder.
+- **No model request.** A rule costs nothing, and its mail gets no star and no expiry date.
+- **Where.** Create rules under Settings, or from a mail on the Mails page. They apply to normal runs, backfills and re-sorts; the waiting time still applies.
+
+In `mailbox.toml`:
+
+```toml
+[[sender_rules]]
+match = "scanner@example.com"   # scan-to-mail: always stays in the inbox
+action = "inbox"
+
+[[sender_rules]]
+match = "@newsletter.example"
+action = "promotions"           # any category key
+```
+
+## Expired offers
+
+- **Expiry tracking.** For categories with **Track expiry date** (Promotions), the model also estimates when an offer ends: the same day, 1–2 days, a week or a month.
+- **Deadlines in the text win.** An explicit one ("valid until 30 September", "gültig bis 30.09.") takes precedence over the estimate.
+- **Moving.** Every live run moves mails whose last valid day has passed to the category's expired folder (`INBOX/Promotions/Expired`), or to the mailbox's default folder for expired mail. Without such a folder the dates are only recorded.
+- **By hand.** You can set or clear an offer's date on the Mails page.
+- **Older mail.** Offers sorted before expiry tracking was on get their dates via **Recheck expiry dates** ([[Schedule and maintenance]]).
