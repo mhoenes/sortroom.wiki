@@ -7,12 +7,12 @@ The sidebar lists your mailboxes; the badge shows how many mails are waiting for
 ![Overview of a mailbox](https://raw.githubusercontent.com/mhoenes/sortroom/main/docs/screenshots/overview.png)
 
 - the last and the next run
-- mail sorted today
+- mail sorted today, and the share of the model's decisions of the last 30 days you corrected by hand
 - mail to review
 - this month's cost
 - the uncertain mails
 - the received mail of the last 7 days by folder
-- the recent runs
+- the recent runs, with an **Undo** for each run that can be undone (see [[Schedule and maintenance]])
 
 **All mailboxes** at the top of the sidebar shows the same key figures for every mailbox.
 
@@ -27,11 +27,21 @@ Everything Sortroom processed. You can search and filter by category, folder, pe
 - **Valid until** – set or clear an offer's expiry date.
 - **Create a sender rule** – from the mail's sender.
 
+## Senders
+
+The senders whose mails carry an unsubscribe link (the `List-Unsubscribe` header), by the number of mails in the last 90 days, with their most frequent category and last mail. A filter narrows the list to one category.
+
+- **Unsubscribe** – for senders that offer one-click unsubscribe (RFC 8058). After you confirm, Sortroom sends the unsubscribe request to the sender's server; the confirmation names that server. It only goes to public https addresses, never into your own network. See [PRIVACY.md](https://github.com/mhoenes/sortroom/blob/main/PRIVACY.md).
+- **Open link** / **Write mail** – for the other senders: unsubscribe on their page or by mail yourself, then **Mark as unsubscribed**.
+- Afterwards the list shows **Unsubscribed on …** and, if mail still comes, how many since. **Reset** takes the mark back.
+
+The links are read when mail is sorted, and for mail sorted before when the log is reconciled.
+
 ## Categories
 
 ![Categories page with the Promotions category open](https://raw.githubusercontent.com/mhoenes/sortroom/main/docs/screenshots/categories.png)
 
-The categories of the mailbox, with the number of mails in the last 30 days. For each one you set:
+The categories of the mailbox, with the number of mails in the last 30 days and the share of them you **corrected** by hand (see [[Categories]]). For each one you set:
 - its name and the description the model reads
 - its target folder
 - whether to star mail (always, or when action is needed)

@@ -38,7 +38,7 @@ They are set in the UI and stored in plain text, readable only by the container 
 | `config/secrets.toml` | the API key (mode 0600) |
 | `mailboxes/<id>/mailbox.toml` | a mailbox's settings; `.bak` is the previous version |
 | `mailboxes/<id>/secrets.toml` | the mailbox's login: password, or OAuth client secret and token (mode 0600) |
-| `mailboxes/<id>/data/state.db` | SQLite log of every processed mail and run (runs are kept 180 days) |
+| `mailboxes/<id>/data/state.db` | SQLite log of every processed mail and run (runs are kept 180 days), what each run changed (for undo), the corrections and the senders' unsubscribe links |
 | `mailboxes/<id>/reports/dry-run-*.csv` | dry-run results incl. the runner-up category |
 | `logs/sortroom.log` | the application log (rotating, 5 × 1 MB) |
 

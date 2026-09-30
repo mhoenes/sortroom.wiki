@@ -40,6 +40,10 @@ The description is all the model knows about a category.
 - **Keep the text in English**, even in a German mailbox. The standard descriptions do that.
 - **Test before saving.** **Test with the model** on the Categories page classifies the category's last 10 mails and 15 others with the draft description, and shows what would change. Nothing is moved or saved, and it costs a fraction of a cent.
 - **Find weak spots.** Mails under *To review*, and mails you move by hand, show where a description is too vague.
+- **Watch the correction rate.** The Categories page shows, per category, the share of the mails the model filed there in the last 30 days that you put elsewhere by hand. A high rate means the description is too vague or overlaps another one.
+  - Counted as corrected: moved to another category (or kept in the inbox) on the Mails page, or moved from the model's folder into another category's folder or back into the inbox (noticed by the reconcile).
+  - Not counted: sender rules, uncertain mails, mails moved into other folders such as an archive, deleted mails, expired offers.
+  - Moving a mail back where the model put it takes the correction back.
 
 Categories can be added, renamed or deleted freely. Renaming a key keeps the log in line (see [[Schedule and maintenance]]).
 

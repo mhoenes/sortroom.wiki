@@ -42,8 +42,20 @@ All of these are on the **Maintenance** page. Each runs in the background under 
 | **Rename a category key** | in the settings and in the log |
 | **Recheck expiry dates** | finds deadlines for offers sorted before expiry tracking was switched on |
 | **Reconcile the log with the mailbox** | marks mails you deleted as "no longer in the mailbox" and notes mails you filed by hand; trash, spam, sent and drafts don't count |
+| **Undo a run** | moves the mails of a run, backfill or re-sort back where they came from and removes the stars it set |
 
 Some details:
 - **Backfill** works month by month, newest first, in batches of `max_per_run`. It can be stopped and continues where it left off. Expired offers go straight to the expired folder.
 - **Re-sort a folder** only moves mail the model confidently assigns to a category with a *different* folder. Uncertain mail and mail of inbox categories stays; stars aren't changed. The expired-offers folder can't be re-sorted.
 - **Move a category into its folder** uses the log and makes no model requests.
+- **Reconcile** also reads the unsubscribe links of already sorted mail for the *Senders* page, and notices mails you moved from the model's folder into another category's folder, or back into the inbox, for the correction rate on the *Categories* page (see [[Admin UI]]).
+
+## Undoing a run
+
+Every live run, backfill and re-sort notes which mails it sorted, where they came from and how their log entry looked before. **Maintenance → Undo a run** uses that; *Recent runs* on the overview links to it with an **Undo** next to each run that can be undone.
+
+- The mails go back to the inbox, or for a re-sort back into the re-sorted folder, where they also get their previous category back. The stars the run set are removed.
+- Afterwards they stay where they are and aren't sorted again. With **Sort them again at the next run** they leave the log instead, so the next run sorts them with the current categories. The next run only looks at the last `lookback_days`; older mail needs a backfill.
+- Mails that changed since stay as they are: moved or deleted by you, corrected on the Mails page, sorted again by a later run, or moved to the expired folder. Expired offers the run moved are not brought back.
+- A run can be undone once, as long as it is in the run log (180 days). The undo shows up there as its own entry. Runs from before version 0.13 can't be undone.
+- If moving some mails fails, those stay undoable and the undo can be started again.

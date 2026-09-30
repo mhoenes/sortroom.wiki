@@ -1,6 +1,13 @@
 Sortroom is in beta. A new **minor** version (e.g. 0.11 → 0.12) can change settings, files or the HTTP API in a way that needs action after the update. Every such change is listed here, newest first. **Patch** versions (e.g. 0.12.0 → 0.12.1) need nothing.
 
-To update: `docker compose pull && docker compose up -d`. To stay on a version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.12` in `.env`.
+To update: `docker compose pull && docker compose up -d`. To stay on a version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.13` in `.env`.
+
+## To 0.13
+
+Nothing to do. New:
+- **Undo a run** (Maintenance, or *Undo* in the run log). Only runs from 0.13 on can be undone. See [[Schedule and maintenance]].
+- **Senders** page: the senders with an unsubscribe link, with one-click unsubscribe. It fills up with newly sorted mail; for mail sorted before, run *Reconcile the log with the mailbox* once (or wait for the daily reconcile). See [[Admin UI]].
+- **Correction rate** per category on the *Categories* page and on the overview. Corrections are counted from 0.13 on, so it starts at 0 %.
 
 ## To 0.12
 

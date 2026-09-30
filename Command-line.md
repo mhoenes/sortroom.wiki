@@ -17,6 +17,7 @@ python -m email_sorter --rename-folder INBOX/Newsletter INBOX/Promotions --live
 python -m email_sorter --rename-category newsletter promotions --live
 python -m email_sorter --recheck-expiry --live
 python -m email_sorter --reconcile --live
+python -m email_sorter --undo-run last --live    # or the run's start time, e.g. 2026-09-30T10:12:00
 python -m email_sorter --delete-mailbox <id>     # asks first; --yes for scripts
 ```
 
@@ -32,6 +33,7 @@ What they do is described on [[Schedule and maintenance]] and [[Mailboxes and fi
 | `-v` | log every decision |
 | `--config <file>` | another shared config than `config/config.toml` |
 | `--yes` | with `--delete-mailbox`: don't ask |
+| `--sort-again` | with `--undo-run`: sort the mails again at the next run instead of leaving them where they are |
 
 Unlike the admin UI, `--check` checks both the mailbox login and the model.
 
