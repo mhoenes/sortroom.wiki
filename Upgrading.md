@@ -2,6 +2,10 @@ Sortroom is in beta. A new **minor** version (e.g. 0.11 → 0.12) can change set
 
 To update: `docker compose pull && docker compose up -d`. To stay on a version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.13` in `.env`.
 
+## To 0.13.2
+
+Nothing to do. From now on `:latest` is always the latest **release**; until 0.13.1 it followed the development branch. Whoever wants that branch uses `:edge`.
+
 ## To 0.13
 
 Nothing to do. New:

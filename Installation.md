@@ -35,7 +35,7 @@ From then on the mailbox is sorted every 10 minutes. New mail waits 24 hours in 
 | `API_TOKEN` | only for the [[HTTP API]], at least 16 characters |
 | `UI_PORT` | host port of the admin UI (default 8765) |
 | `UI_SECURE_COOKIES=1` | when the UI is served over HTTPS |
-| `SORTROOM_IMAGE` | another image, e.g. a pinned version `ghcr.io/mhoenes/sortroom:0.12` or a local build |
+| `SORTROOM_IMAGE` | another image, e.g. a pinned version `ghcr.io/mhoenes/sortroom:0.13`, `:edge` or a local build |
 | `SORTROOM_SCHEDULER=off` | no automatic runs in this container |
 | `SOURCE_URL` | where the sidebar's "Source code" link points (see License in the README) |
 
@@ -56,7 +56,7 @@ Logins last 7 days, and failed logins are slowed down.
 docker compose pull && docker compose up -d
 ```
 
-- **Versions:** `docker-compose.yml` uses `ghcr.io/mhoenes/sortroom:latest`. To stay on one version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.12` (only patch updates) or `:0.12.0` (exactly this one) in `.env`.
+- **Versions:** `docker-compose.yml` uses `ghcr.io/mhoenes/sortroom:latest`, the latest release. To stay on one version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.13` (only patch updates) or `:0.13.2` (exactly this one) in `.env`. `:edge` follows the development branch – only for trying out what is not released yet.
 - **Minor versions:** read [[Upgrading]] before you update to a new minor version.
 
 ## Backup

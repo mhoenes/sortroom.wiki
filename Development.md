@@ -5,7 +5,7 @@ Sortroom is written in Python 3.13, with FastAPI and Jinja templates. The log is
 ```sh
 git clone https://github.com/mhoenes/sortroom.git && cd sortroom
 python -m venv .venv
-.venv/bin/pip install -r requirements-dev.txt        # Windows: .venv\Scripts\pip
+.venv/bin/pip install -r requirements-dev.txt -c requirements-lock.txt   # Windows: .venv\Scripts\pip
 cp .env.example .env                                 # set ADMIN_PASSWORD
 SORTROOM_SCHEDULER=off .venv/bin/python -m uvicorn email_sorter.api:app --port 8765
 ```
@@ -21,6 +21,16 @@ SORTROOM_SCHEDULER=off .venv/bin/python -m uvicorn email_sorter.api:app --port 8
 ```
 
 The tests never touch a real mailbox or model. A local `.env` is ignored while they run.
+
+## Dependencies
+
+`requirements*.txt` name what Sortroom needs, with lower bounds. `requirements-lock.txt` pins every package, the indirect ones included; the image and the CI install with it as constraints (`-c requirements-lock.txt`), so the tests run against exactly what the image ships.
+
+To update the pinned versions, run the command in the lock file's header (it needs [uv](https://docs.astral.sh/uv/)), run the tests and commit the new lock file:
+
+```sh
+uv pip compile requirements-dev.txt --universal --python-version 3.13 --annotation-style line --upgrade -o requirements-lock.txt
+```
 
 ## Translations
 
@@ -40,8 +50,9 @@ GitHub Actions (`.github/workflows/docker.yml`) runs the tests on every push and
 
 | Tag | Built from |
 |---|---|
-| `:latest` | `main` |
-| `:0.12.0` and `:0.12` | a tag `v0.12.0` |
+| `:latest` | the latest version tag, i.e. the latest release |
+| `:0.13.2` and `:0.13` | a tag `v0.13.2` |
+| `:edge` | `main` – not released yet, may break |
 | `:sha-<commit>` | every published commit |
 
 - **Forks:** a fork publishes to `ghcr.io/<you>/sortroom`. A new package is private until you make it public.
