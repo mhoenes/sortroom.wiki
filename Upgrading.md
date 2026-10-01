@@ -2,6 +2,10 @@ Sortroom is in beta. A new **minor** version (e.g. 0.11 → 0.12) can change set
 
 To update: `docker compose pull && docker compose up -d`. To stay on a version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.13` in `.env`.
 
+## To 0.13.3
+
+Usually nothing to do. **Sender rules** now compare whole addresses and domains ([[Categories]]): `@shop.com` no longer matches `x@shop.com.example` or `x@shop.community`, and a rule with a dot but no `@` (`shop.com`) means that domain and its subdomains. If you relied on a rule matching only part of a domain, write it as a domain or a word. A category key `inbox` is no longer allowed.
+
 ## To 0.13.2
 
 Nothing to do. From now on `:latest` is always the latest **release**; until 0.13.1 it followed the development branch. Whoever wants that branch uses `:edge`.

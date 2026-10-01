@@ -49,7 +49,17 @@ Categories can be added, renamed or deleted freely. Renaming a key keeps the log
 
 ## Sender rules
 
-- **Order.** Sender rules are checked before the model, in order. The first whose text is part of the sender address (case-insensitive) decides.
+- **Order.** Sender rules are checked before the model, in order. The first matching one decides (case-insensitive).
+- **What a rule matches:**
+
+  | Rule | Matches |
+  |---|---|
+  | `news@shop.com` – an address | exactly this sender |
+  | `@shop.com` – a domain with @ | every sender of exactly this domain (not `x@shop.com.example`, not `x@mail.shop.com`) |
+  | `shop.com` – a domain without @ | this domain and its subdomains (`x@mail.shop.com`), not `x@myshop.com` |
+  | `newsletter` – other text | any sender address that contains it |
+
+  Domains are compared whole, so a rule for your bank can't be fooled by a look-alike domain.
 - **Actions.** **Leave in the inbox** keeps the mail untouched. A category moves it to that category's folder.
 - **No model request.** A rule costs nothing, and its mail gets no star and no expiry date.
 - **Where.** Create rules under Settings, or from a mail on the Mails page. They apply to normal runs, backfills and re-sorts; the waiting time still applies.

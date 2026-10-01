@@ -111,7 +111,7 @@ Deletes the mailbox for good (see [[Mailboxes and files]]):
 
 Runs from the API and from the built-in schedule share the mailbox's lock, so they never overlap: whoever comes second is skipped or gets 409. If an outside tool should drive the runs of a mailbox alone, switch **Sort automatically** off in its settings.
 
-FastAPI's generated pages `/docs`, `/redoc` and `/openapi.json` are reachable without login. They only describe the endpoints; calling them still needs the token.
+FastAPI's generated pages `/docs`, `/redoc` and `/openapi.json` describe the endpoints. They need the admin UI login (calling the endpoints needs the token). `/docs` and `/redoc` load their viewer from `cdn.jsdelivr.net`.
 
 ## Example: n8n
 

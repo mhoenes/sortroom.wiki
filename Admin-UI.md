@@ -72,3 +72,5 @@ At the bottom of the sidebar:
 - the API key
 
 **Save & check** sends the model one sample mail.
+
+**Log out everywhere** (section *Sessions*) logs out every browser that is logged in, this one too – after using someone else's computer, or if a login may have been copied. A normal logout only ends the session of its own browser.

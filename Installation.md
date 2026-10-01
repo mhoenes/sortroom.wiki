@@ -48,7 +48,7 @@ The UI speaks plain HTTP on port 8765, on every network interface of the host. Y
 - Put it behind a reverse proxy with HTTPS and set `UI_SECURE_COOKIES=1`.
 - Publish it on the host itself only: change the port line in `docker-compose.yml` to `"127.0.0.1:8765:8765"`.
 
-Logins last 7 days, and failed logins are slowed down.
+Logins last 7 days. After 5 failed logins from one address within 15 minutes, further attempts are refused for a while. **Global settings → Log out everywhere** ends every session at once.
 
 ## Updating
 
