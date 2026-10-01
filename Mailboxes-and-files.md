@@ -16,8 +16,9 @@ mailboxes/
   .locks/                 # one lock per mailbox, held while a run or job works on it
 ```
 
-- **The id is the folder name.** It is used for `--mailbox`, the [[HTTP API]] and the UI addresses, and it follows the display name: "me@example.com" lives in `mailboxes/me-example-com/`, "Büro" in `mailboxes/buero/` (`-2` etc. when the name is taken).
-- **Renaming** a mailbox under Settings moves its folder too. That is refused while a run or job is active. Scripts that use the old id need the new one.
+- **The id is the folder name.** It is used for `--mailbox`, the [[HTTP API]] and the UI addresses. **Add mailbox** derives it from the display name: "me@example.com" lives in `mailboxes/me-example-com/`, "Büro" in `mailboxes/buero/` (`-2` etc. when the name is taken).
+- **Renaming** a mailbox under Settings only changes its display name; the id stays, so scripts and bookmarks keep working.
+- **Folder name** under Settings → Mailbox changes the id and moves the folder (lowercase letters, digits, `-` and `_`). That is refused while a run or job is active. Scripts that use the old id need the new one.
 - **Normal runs** cover every mailbox. Maintenance tasks work on one.
 - **One at a time:** a run, backfill or job takes its mailbox's lock in `mailboxes/.locks/`; whatever comes second is skipped. The system releases the lock when its process ends, so a crash leaves nothing to clean up, and it holds across containers that share the `mailboxes/` folder.
 - **A broken `mailbox.toml`** (edited by hand, say) only stops its own mailbox: the UI names it and the error on every page, the others keep being sorted. The previous version is kept as `mailbox.toml.bak`.

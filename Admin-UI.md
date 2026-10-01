@@ -55,7 +55,7 @@ Runs by hand and repairs, each as a background job with its own log. Every task 
 
 ## Settings
 
-- **Mailbox** – name (its folder follows it), IMAP server, port and inbox.
+- **Mailbox** – display name, folder name (the id, see [[Mailboxes and files]]), IMAP server, port and inbox.
 - **Login** – sign-in method (password, Google or Microsoft), user, password or OAuth client; **Save & sign in** and **Save & check**.
 - **Sorting** – minimum confidence, star threshold, time-limited offer threshold, waiting time, look-back, max. mails per run, default folder for expired mail.
 - **Schedule** – automatic sorting and reconcile.

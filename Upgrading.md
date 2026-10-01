@@ -1,6 +1,12 @@
 Sortroom is in beta. A new **minor** version (e.g. 0.11 → 0.12) can change settings, files or the HTTP API in a way that needs action after the update. Every such change is listed here, newest first. **Patch** versions (e.g. 0.12.0 → 0.12.1) need nothing.
 
-To update: `docker compose pull && docker compose up -d`. To stay on a version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.13` in `.env`.
+To update: `docker compose pull && docker compose up -d`. To stay on a version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.14` in `.env`.
+
+## To 0.14
+
+Nothing to do. Two things behave differently:
+- **Renaming a mailbox** under Settings no longer changes its id (the folder under `mailboxes/`, used by `--mailbox`, the HTTP API and the UI addresses). To change the id, use the new field **Folder name**.
+- **The log** (`state.db`) now has a version and is brought up to date step by step when it is opened. Going back to 0.13 afterwards still works; a log from a *newer* Sortroom is refused by an older one.
 
 ## To 0.13.3
 

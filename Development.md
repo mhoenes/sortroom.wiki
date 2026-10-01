@@ -22,6 +22,13 @@ SORTROOM_SCHEDULER=off .venv/bin/python -m uvicorn email_sorter.api:app --port 8
 
 The tests never touch a real mailbox or model. A local `.env` is ignored while they run.
 
+The CI also runs the linter and the type check; their settings are in `pyproject.toml`:
+
+```sh
+.venv/bin/ruff check .
+.venv/bin/mypy
+```
+
 ## Dependencies
 
 `requirements*.txt` name what Sortroom needs, with lower bounds. `requirements-lock.txt` pins every package, the indirect ones included; the image and the CI install with it as constraints (`-c requirements-lock.txt`), so the tests run against exactly what the image ships.
