@@ -17,7 +17,7 @@ python -m email_sorter --rename-folder INBOX/Newsletter INBOX/Promotions --live
 python -m email_sorter --rename-category newsletter promotions --live
 python -m email_sorter --recheck-expiry --live
 python -m email_sorter --reconcile --live
-python -m email_sorter --undo-run last --live    # or the run's start time, e.g. 2026-09-30T10:12:00
+python -m email_sorter --undo-run last --live    # or the run's start time, e.g. 2026-09-30T10:12:00; the whole run
 python -m email_sorter --delete-mailbox <id>     # asks first; --yes for scripts
 ```
 

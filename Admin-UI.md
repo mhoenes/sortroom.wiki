@@ -12,7 +12,7 @@ The sidebar lists your mailboxes; the badge shows how many mails are waiting for
 - this month's cost
 - the uncertain mails
 - the received mail of the last 7 days by folder
-- the recent runs, with an **Undo** for each run that can be undone (see [[Schedule and maintenance]])
+- the recent runs, with **Show** for each run that can be undone: its mails, to undo all or some of them (see [[Schedule and maintenance]])
 
 **All mailboxes** at the top of the sidebar shows the same key figures for every mailbox.
 
