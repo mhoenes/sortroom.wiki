@@ -3,7 +3,7 @@
 Each mailbox lives in its own folder with its own settings, login, log and reports:
 
 ```
-config/config.toml        # shared: endpoint and model ([classifier]), UI language
+config/config.toml        # shared: endpoint and model ([classifier]), UI language and appearance
 config/secrets.toml       # the API key
 mailboxes/
   me-example-com/
@@ -38,7 +38,7 @@ They are set in the UI and stored in plain text, readable only by the container 
 
 | Path | What |
 |---|---|
-| `config/config.toml` | shared settings: endpoint, model, UI language |
+| `config/config.toml` | shared settings: endpoint, model, UI language and appearance |
 | `config/secrets.toml` | the API key (mode 0600) |
 | `mailboxes/<id>/mailbox.toml` | a mailbox's settings; `.bak` is the previous version |
 | `mailboxes/<id>/secrets.toml` | the mailbox's login: password, or OAuth client secret and token (mode 0600) |

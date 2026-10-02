@@ -1,4 +1,4 @@
-The admin UI runs on port 8765 of the Docker host. You log in with `ADMIN_PASSWORD`. It is in English or German, set for everybody under **Global settings → Language**.
+The admin UI runs on port 8765 of the Docker host. You log in with `ADMIN_PASSWORD`. It is in English or German, set for everybody under **Global settings → Language**. It comes in light and dark: by default it follows the system setting of each device; **Global settings → Appearance** can fix it to light or dark.
 
 The sidebar lists your mailboxes; the badge shows how many mails are waiting for review. For the selected mailbox it has these pages:
 
@@ -20,10 +20,10 @@ The sidebar lists your mailboxes; the badge shows how many mails are waiting for
 
 ![Mails page with the detail panel of an uncertain mail](https://raw.githubusercontent.com/mhoenes/sortroom/main/docs/screenshots/mails.png)
 
-Everything Sortroom processed. You can search and filter by category, folder, period, uncertain, starred and deleted mail. Click a mail to open its detail panel:
+Everything Sortroom processed. You can search and filter by category, folder, period, uncertain, starred and deleted mail. Click a mail to open its detail panel (beside the list; on a tablet over its right edge, on a phone above it; **Escape** closes it):
 
 - **Accept** – move an uncertain mail to the suggested category.
-- **Move** – put a mail into another category; it is logged as "by hand".
+- **Correct** – put a mail into another category; it is logged as "by hand".
 - **Valid until** – set or clear an offer's expiry date.
 - **Create a sender rule** – from the mail's sender.
 
@@ -62,12 +62,14 @@ Runs by hand and repairs, each as a background job with its own log. Every task 
 - **Sender rules**.
 - **Delete mailbox** at the end.
 
+**Save settings** stays at the bottom of the window while you scroll through the four sections; the sender rules have their own **Save rules**. A form with unsaved changes says so, and leaving the page or saving the other form asks first.
+
 Settings are written to the mailbox's `mailbox.toml` (comments are kept) and checked the way the sorter loads them. The previous version is kept as `mailbox.toml.bak`. They apply from the next run, without a restart.
 
 ## Global settings
 
 At the bottom of the sidebar:
-- the UI language
+- the UI language and appearance (automatic, light or dark)
 - the classification endpoint, model, text length, timeout and pause between requests
 - the API key
 

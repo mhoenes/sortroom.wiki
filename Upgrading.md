@@ -1,6 +1,13 @@
 Sortroom is in beta. A new **minor** version (e.g. 0.11 → 0.12) can change settings, files or the HTTP API in a way that needs action after the update. Every such change is listed here, newest first. **Patch** versions (e.g. 0.12.0 → 0.12.1) need nothing.
 
-To update: `docker compose pull && docker compose up -d`. To stay on a version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.14` in `.env`.
+To update: `docker compose pull && docker compose up -d`. To stay on a version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.15` in `.env`.
+
+## To 0.15
+
+Nothing to do. The admin UI got a design pass:
+- **Dark mode**, following the system setting of each device. To fix it for everybody, choose **Global settings → Appearance** (stored as `[ui] theme` in `config.toml`).
+- **Costs** show small amounts with two significant digits instead of $0.00; in German as `0,00042 $`.
+- Forms warn about **unsaved changes**, and help tips (?) open with a tap.
 
 ## To 0.14
 
