@@ -20,6 +20,8 @@ reconcile_hours = 24      # … once a day
 
 A mailbox with **deletion rules** also has them applied once a day (see *Deletion rules* below).
 
+**Sorting new mail right away.** By default new mail waits 24 hours in the inbox, so you see it there first. To have it sorted within a minute or two instead, set **Waiting time in hours** to `0` (Settings → Sorting) and **Interval in minutes** to `1` or `2` (Settings → Schedule). A run that finds no new mail asks the model nothing and costs nothing; it only logs in and reads the headers of the last days' mail. Sortroom can't beat your phone, though: the server announces new mail to your mail app at the same moment.
+
 The overview and the settings show when the next run is due. Changes apply without a restart. `SORTROOM_SCHEDULER=off` in the environment switches both schedules off for the whole container, e.g. for a second container that only serves the UI.
 
 ## Mail from Sortroom
