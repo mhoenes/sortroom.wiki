@@ -16,12 +16,11 @@
    curl -fsSLO https://raw.githubusercontent.com/mhoenes/sortroom/main/docker-compose.yml
    curl -fsSL -o .env https://raw.githubusercontent.com/mhoenes/sortroom/main/.env.example
    curl -fsSL -o config/config.toml https://raw.githubusercontent.com/mhoenes/sortroom/main/config/config.toml
-   sudo chown -R 1000:1000 config logs mailboxes
    ```
 
-   The container runs as uid 1000 and must be able to write `config/`, `logs/` and `mailboxes/`. A folder it can't write is shown read-only in the UI.
+   Sortroom runs as user and group 1000 and takes over `config/`, `logs/` and `mailboxes/` when the container starts. To run it as another user, e.g. the owner of a NAS share, set `PUID` and `PGID` in `.env` (see the table below). A folder it can't write is shown read-only in the UI.
 2. **Configure.** In `.env` set `ADMIN_PASSWORD` (at least 8 characters). In `docker-compose.yml` set `TZ` to your time zone; expiry dates, "today" and the times in the UI follow it.
-3. **Start** with `docker compose up -d` and open `http://<docker-host>:8765`.
+3. **Start** with `docker compose up -d` and open `http://<docker-host>:8765`. Without Compose: see *With docker run instead of Compose* below.
 4. **API key.** Under **Global settings** enter it and press **Save & check**. That sends the model one sample mail and shows the answer.
 5. **First mailbox.** Under **Add mailbox** choose the type, enter the login and pick the standard categories. **Save & check** in the mailbox's settings logs in and lists the target folders.
 
@@ -33,6 +32,7 @@ From then on the mailbox is sorted every 10 minutes. New mail waits 24 hours in 
 |---|---|
 | `ADMIN_PASSWORD` | login for the admin UI (required, at least 8 characters) |
 | `API_TOKEN` | only for the [[HTTP API]], at least 16 characters |
+| `PUID`, `PGID` | user and group Sortroom runs as (default 1000); the three folders are given to them when the container starts. `0` (root) is refused |
 | `UI_PORT` | host port of the admin UI (default 8765) |
 | `UI_SECURE_COOKIES=1` | when the UI is served over HTTPS |
 | `SORTROOM_IMAGE` | another image, e.g. a pinned version `ghcr.io/mhoenes/sortroom:0.13`, `:edge` or a local build |
@@ -40,6 +40,28 @@ From then on the mailbox is sorted every 10 minutes. New mail waits 24 hours in 
 | `SOURCE_URL` | where the sidebar's "Source code" link points (see License in the README) |
 
 Logins and the API key are **not** set here but in the UI. See [[Mailboxes and files]].
+
+## With docker run instead of Compose
+
+Everything `docker-compose.yml` sets up also works with a plain `docker run`, e.g. for a NAS UI or a container manager without Compose. Get `.env` and `config/config.toml` as in step 1 (`docker-compose.yml` isn't needed) and set `ADMIN_PASSWORD` in `.env`. Then, in the `sortroom` folder:
+
+```sh
+docker run -d --name sortroom --restart unless-stopped \
+  -p 8765:8765 \
+  --env-file .env -e TZ=Europe/Berlin \
+  -v "$PWD/config:/app/config" \
+  -v "$PWD/mailboxes:/app/mailboxes" \
+  -v "$PWD/logs:/app/logs" \
+  ghcr.io/mhoenes/sortroom:latest
+```
+
+- `-p 8765:8765` publishes the admin UI; `-p 127.0.0.1:8765:8765` only on the host itself (see *Keep the admin UI private*). `UI_PORT` in `.env` only applies to Compose: change the first number here instead.
+- `TZ` is your time zone.
+- The image is named on the command line; `SORTROOM_IMAGE` in `.env` only applies to Compose. Pin a version the same way, e.g. `ghcr.io/mhoenes/sortroom:0.15`.
+- Another user than 1000: `PUID` and `PGID` in `.env`, or `-e PUID=1002 -e PGID=1002`.
+- Keep the command, e.g. in a file `run.sh`: you need it again for every update.
+
+The logs of the scheduled runs: `docker logs -f sortroom`.
 
 ## Keep the admin UI private
 
@@ -56,7 +78,15 @@ Logins last 7 days. After 5 failed logins from one address within 15 minutes, fu
 docker compose pull && docker compose up -d
 ```
 
-- **Versions:** `docker-compose.yml` uses `ghcr.io/mhoenes/sortroom:latest`, the latest release. To stay on one version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.15` (only patch updates) or `:0.15.1` (exactly this one) in `.env`. `:edge` follows the development branch – only for trying out what is not released yet.
+With `docker run`: pull the image, remove the container and start it again with the same command. Settings, logins and logs are in the folders and stay.
+
+```sh
+docker pull ghcr.io/mhoenes/sortroom:latest
+docker rm -f sortroom
+sh run.sh   # the docker run command from above
+```
+
+- **Versions:** `docker-compose.yml` uses `ghcr.io/mhoenes/sortroom:latest`, the latest release. To stay on one version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.15` (only patch updates) or `:0.15.2` (exactly this one) in `.env`. `:edge` follows the development branch – only for trying out what is not released yet.
 - **Minor versions:** read [[Upgrading]] before you update to a new minor version.
 
 ## Backup

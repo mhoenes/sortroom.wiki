@@ -1,6 +1,10 @@
 Sortroom is in beta. A new **minor** version (e.g. 0.11 → 0.12) can change settings, files or the HTTP API in a way that needs action after the update. Every such change is listed here, newest first. **Patch** versions (e.g. 0.12.0 → 0.12.1) need nothing.
 
-To update: `docker compose pull && docker compose up -d`. To stay on a version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.15` in `.env`.
+To update: `docker compose pull && docker compose up -d` – with `docker run`, see *Updating* on [[Installation]]. To stay on a version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.15` in `.env`.
+
+## To 0.15.2
+
+Nothing to do. The container now starts as root for a moment: it gives `config/`, `mailboxes/` and `logs/` to the user Sortroom runs as – 1000 as before, or `PUID`/`PGID` if you set them – and then runs Sortroom as that user. Folders that belonged to someone else and were read-only in the UI become writable. If you run the container with `user:` / `--user`, nothing changes. See [[Installation]].
 
 ## To 0.15
 

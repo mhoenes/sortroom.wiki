@@ -1,7 +1,15 @@
 ## Where are the logs?
 
 - **Jobs from the admin UI:** every job started in the UI shows its log on its own page. You find it under Maintenance → *Recent jobs*.
-- **Scheduled runs:** they log to `logs/sortroom.log` and to `docker compose logs -f sortroom`. The overview's *Recent runs* shows their result.
+- **Scheduled runs:** they log to `logs/sortroom.log` and to `docker compose logs -f sortroom` (`docker logs -f sortroom` without Compose). The overview's *Recent runs* shows their result.
+
+## Files and permissions
+
+**A page says it is read-only, or saving fails with "not writable"**
+Sortroom can't write the folder. When the container starts it gives `config/`, `mailboxes/` and `logs/` to `PUID`:`PGID` (default 1000); its log then says *gave … file(s) and folder(s) to …*. Some network shares don't allow changing the owner: the log says *could not change the owner*. Then set `PUID` and `PGID` to the share's owner (e.g. `id -u` and `id -g` of that user on the NAS), or give the folders that user's rights on the NAS.
+
+**The container doesn't start: "PUID='0' is not allowed"**
+Sortroom never runs as root. Use the user that owns the folders.
 
 ## Logins and sign-in
 
