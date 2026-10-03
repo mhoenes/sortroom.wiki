@@ -1,6 +1,13 @@
 Sortroom is in beta. A new **minor** version (e.g. 0.11 → 0.12) can change settings, files or the HTTP API in a way that needs action after the update. Every such change is listed here, newest first. **Patch** versions (e.g. 0.12.0 → 0.12.1) need nothing.
 
-To update: `docker compose pull && docker compose up -d` – with `docker run`, see *Updating* on [[Installation]]. To stay on a version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.18` in `.env`.
+To update: `docker compose pull && docker compose up -d` – with `docker run`, see *Updating* on [[Installation]]. To stay on a version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.19` in `.env`.
+
+## To 0.19
+
+Nothing to do; the settings files stay as they are. In the admin UI:
+- **Rules** is a page of its own in each mailbox's menu, with the sender rules and the deletion rules and one save. The deletion rules have a **Dry run** there that tries them as they are in the table.
+- The tests in the settings **save nothing** any more: **Check model** and **Send test mail** (Global settings) and **Check connection** (a mailbox's settings, section *Connection*) try the values in the form. Saving is **Save settings**. **Save & sign in** for Google and Microsoft still saves.
+- A mailbox's server and login are one section, *Connection*; errors show at their field.
 
 ## To 0.18
 

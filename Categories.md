@@ -57,6 +57,8 @@ Categories can be added, renamed or deleted freely. Renaming a key keeps the log
 
 ## Sender rules
 
+Under **Rules** in the mailbox's menu.
+
 - **Order.** Sender rules are checked before the model, in order. The first matching one decides (case-insensitive).
 - **What a rule matches:**
 

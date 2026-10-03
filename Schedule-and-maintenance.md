@@ -26,7 +26,7 @@ The overview and the settings show when the next run is due. Changes apply witho
 
 ## Mail from Sortroom
 
-Sortroom can send its own mail over one SMTP account, for all mailboxes, to one recipient. Set it up under **Global settings → Mail** and press **Save & send a test mail**; the result shows below the button, a failure with the server's reason.
+Sortroom can send its own mail over one SMTP account, for all mailboxes, to one recipient. Set it up under **Global settings → Mail** and press **Send test mail** – it tries the values in the form without saving them; the result shows below the button, a failure with the server's reason.
 
 - **SMTP server, port, encryption** – usually STARTTLS on port 587, or SSL/TLS on port 465. *None* only for a mail server in your own network.
 - **User and password** – usually your full address; the password is stored in `config/secrets.toml` like the API key and never shown again.
@@ -98,13 +98,13 @@ Some details:
 
 Folders such as Promotions or the expired-offers folder fill up over time. A deletion rule empties a folder by itself: mail that arrived on the server more than the given number of days ago goes to the **trash** of the mailbox. It isn't deleted for real, so it can be taken back from the trash until the trash is emptied.
 
-Set them up under **Settings → Deletion rules**, one row per folder:
+Set them up under **Rules → Deletion rules**, one row per folder:
 - **Folder** – any folder, not only the categories' folders. The inbox, trash, spam, sent and drafts, and views like Gmail's "All Mail", can't have a rule.
 - **Older than (days)** – counted from the arrival on the server, so mail Sortroom never sorted is covered too.
 - **Only read** – unread mail stays.
 - **Starred too** – without it, starred mail always stays.
 
-The rules run **once a day** by themselves for every mailbox that has any, independent of the sorting schedule, and by hand under **Maintenance → Apply the deletion rules**. Try a **dry run** there first: its log lists, per rule, how many mails would go, with a few of them (date, sender, subject).
+The rules run **once a day** by themselves for every mailbox that has any, independent of the sorting schedule, and by hand under **Maintenance → Apply the deletion rules**. Try them first with **Dry run** below the table on the Rules page: it takes the rules as they are in the table, saved or not, and lists per rule how many mails would go, with a few of them (date, sender, subject). Nothing is moved.
 
 - **The trash folder** is the one the server marks as trash (`\Trash`), otherwise found by its name ("Trash", "Papierkorb", "Deleted Items" …). Without one, the rules don't run and the job says why.
 - **At most 1000 mails per run**; the rest follows the next day.

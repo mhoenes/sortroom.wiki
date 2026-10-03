@@ -31,7 +31,7 @@ The names are those of the Google Cloud console; they may differ slightly.
    - Google warns that it *hasn't verified this app*. That is about your own app; continue via **Advanced → Go to Sortroom**.
    - Allow the access. Google words it as "read, compose, send and permanently delete all your email". That is what `https://mail.google.com/` means; Sortroom only reads, moves and flags. See [PRIVACY.md](https://github.com/mhoenes/sortroom/blob/main/PRIVACY.md).
 4. **Back to Sortroom.** If the admin UI runs on another computer, the tab ends on an error page at `http://localhost…`. That is expected: copy its whole address into the field Sortroom shows. If you use the UI on the Docker host itself, it comes back by itself.
-5. **Save & check** in the mailbox's settings logs in and lists the target folders.
+5. **Check connection** in the mailbox's settings (section *Connection*) logs in and lists the target folders.
 
 Sortroom keeps only the token of the sign-in in the mailbox's `secrets.toml`. You need to sign in again after changing the client ID, or when you remove the access at [myaccount.google.com/connections](https://myaccount.google.com/connections). Deleting the mailbox in Sortroom revokes the sign-in at Google.
 

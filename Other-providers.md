@@ -7,6 +7,6 @@ Sortroom works with any mailbox that offers IMAP over SSL. Choose **Add mailbox 
 
 Look up these values in your provider's help ("IMAP settings", "set up an e-mail program"). Some providers switch IMAP off by default and need it enabled in the mailbox's web settings first.
 
-**Save & check** in the mailbox's settings logs in and lists the target folders. If it fails, see [[Troubleshooting]].
+**Check connection** in the mailbox's settings (section *Connection*) logs in and lists the target folders. If it fails, see [[Troubleshooting]].
 
-The folders of the categories are created on the first live run. `INBOX/Finance` becomes `INBOX.Finance` on servers that use `.` as folder separator; **Save & check** shows which one your server uses.
+The folders of the categories are created on the first live run. `INBOX/Finance` becomes `INBOX.Finance` on servers that use `.` as folder separator; **Check connection** shows which one your server uses.

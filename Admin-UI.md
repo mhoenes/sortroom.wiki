@@ -50,20 +50,25 @@ The categories of the mailbox, with the number of mails in the last 30 days and 
 
 **Test with the model** checks a draft description before you save it. See [[Categories]].
 
+## Rules
+
+Everything Sortroom does by your rules, without asking the model – one form, one **Save rules**:
+- **Sender rules** – where mail from a sender goes, before the model is asked (see [[Categories]]).
+- **Deletion rules** – what goes to the trash after a time, with a **Dry run** of the rules as they are in the table, saved or not (see [[Schedule and maintenance]]).
+
 ## Maintenance
 
 Runs by hand and repairs, each as a background job with its own log. Every task has a **Dry run** that changes nothing. See [[Schedule and maintenance]].
 
 ## Settings
 
-- **Mailbox** – display name, folder name (the id, see [[Mailboxes and files]]), IMAP server, port and inbox.
-- **Login** – sign-in method (password, Google or Microsoft), user, password or OAuth client; **Save & sign in** and **Save & check**.
-- **Sorting** – minimum confidence, star threshold, time-limited offer threshold, waiting time, look-back, max. mails per run, default folder for expired mail.
-- **Schedule** – automatic sorting and reconcile.
-- **Sender rules**.
+- **Mailbox** – display name, and the folder name (the id, see [[Mailboxes and files]]) behind **Rename**.
+- **Connection** – IMAP server, port and inbox; sign-in method (password, Google or Microsoft), user, password or OAuth client. **Check connection** logs in with the values in the form and lists the target folders – it saves nothing. **Save & sign in** (Google, Microsoft) saves first, because the sign-in comes back to the stored app.
+- **Sorting** – thresholds (minimum confidence, star, time-limited offer), runs (waiting time, look-back, max. mails per run), the default folder for expired mail.
+- **Schedule** – automatic sorting and reconcile, one line each.
 - **Delete mailbox** at the end.
 
-**Save settings** stays at the bottom of the window while you scroll through the four sections; the sender rules have their own **Save rules**. A form with unsaved changes says so, and leaving the page or saving the other form asks first.
+**Save settings** stays at the bottom of the window and stands out once something changed; a form with unsaved changes says so, and leaving the page asks first. An error about one field shows at that field.
 
 Settings are written to the mailbox's `mailbox.toml` (comments are kept) and checked the way the sorter loads them. The previous version is kept as `mailbox.toml.bak`. They apply from the next run, without a restart.
 
@@ -71,10 +76,9 @@ Settings are written to the mailbox's `mailbox.toml` (comments are kept) and che
 
 At the bottom of the sidebar:
 - the UI language and appearance (automatic, light or dark)
-- the classification endpoint, model, text length, timeout and pause between requests
-- the API key
+- **AI service**: the classification endpoint, model and API key; text length, timeout and pause between requests under *Fine-tuning*
 - **Mail**: an SMTP account for a note when a scheduled task fails and a daily summary (see [[Schedule and maintenance]])
 
-**Save settings** stays at the bottom of the window. Each test is in its section and shows its result there: **Save & check** under *Model* sends the model one sample mail, **Save & send a test mail** under *Mail* tests the mail account. Both save first.
+**Save settings** stays at the bottom of the window. Each test is in its section, tries the values as they are in the form and shows its result there – it saves nothing: **Check model** sends the model one sample mail, **Send test mail** tests the mail account.
 
 **Log out everywhere** (section *Sessions*) logs out every browser that is logged in, this one too – after using someone else's computer, or if a login may have been copied. A normal logout only ends the session of its own browser.

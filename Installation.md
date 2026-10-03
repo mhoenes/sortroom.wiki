@@ -21,8 +21,8 @@
    Sortroom runs as user and group 1000 and takes over `config/`, `logs/` and `mailboxes/` when the container starts. To run it as another user, e.g. the owner of a NAS share, set `PUID` and `PGID` in `.env` (see the table below). A folder it can't write is shown read-only in the UI.
 2. **Configure.** In `.env` set `ADMIN_PASSWORD` (at least 8 characters). In `docker-compose.yml` set `TZ` to your time zone; expiry dates, "today" and the times in the UI follow it.
 3. **Start** with `docker compose up -d` and open `http://<docker-host>:8765`. Without Compose: see *With docker run instead of Compose* below.
-4. **API key.** Under **Global settings** enter it and press **Save & check**. That sends the model one sample mail and shows the answer.
-5. **First mailbox.** Under **Add mailbox** choose the type, enter the login and pick the standard categories. **Save & check** in the mailbox's settings logs in and lists the target folders.
+4. **API key.** Under **Global settings** enter it and press **Check model**. That sends the model one sample mail and shows the answer; then **Save settings**.
+5. **First mailbox.** Under **Add mailbox** choose the type, enter the login and pick the standard categories. **Check connection** in the mailbox's settings (section *Connection*) logs in and lists the target folders.
 
 From then on the mailbox is sorted every 10 minutes. New mail waits 24 hours in the inbox first. You can try everything without moving mail: see *Try it first* on [[Schedule and maintenance]].
 
@@ -57,7 +57,7 @@ docker run -d --name sortroom --restart unless-stopped \
 
 - `-p 8765:8765` publishes the admin UI; `-p 127.0.0.1:8765:8765` only on the host itself (see *Keep the admin UI private*). `UI_PORT` in `.env` only applies to Compose: change the first number here instead.
 - `TZ` is your time zone.
-- The image is named on the command line; `SORTROOM_IMAGE` in `.env` only applies to Compose. Pin a version the same way, e.g. `ghcr.io/mhoenes/sortroom:0.18`.
+- The image is named on the command line; `SORTROOM_IMAGE` in `.env` only applies to Compose. Pin a version the same way, e.g. `ghcr.io/mhoenes/sortroom:0.19`.
 - Another user than 1000: `PUID` and `PGID` in `.env`, or `-e PUID=1002 -e PGID=1002`.
 - Keep the command, e.g. in a file `run.sh`: you need it again for every update.
 
@@ -86,7 +86,7 @@ docker rm -f sortroom
 sh run.sh   # the docker run command from above
 ```
 
-- **Versions:** `docker-compose.yml` uses `ghcr.io/mhoenes/sortroom:latest`, the latest release. To stay on one version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.18` (only patch updates) or `:0.18.0` (exactly this one) in `.env`. `:edge` follows the development branch – only for trying out what is not released yet.
+- **Versions:** `docker-compose.yml` uses `ghcr.io/mhoenes/sortroom:latest`, the latest release. To stay on one version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.19` (only patch updates) or `:0.19.0` (exactly this one) in `.env`. `:edge` follows the development branch – only for trying out what is not released yet.
 - **Minor versions:** read [[Upgrading]] before you update to a new minor version.
 
 ## Backup

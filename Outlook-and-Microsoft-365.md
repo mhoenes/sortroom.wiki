@@ -6,7 +6,7 @@ Microsoft no longer accepts passwords for IMAP, not even app passwords. This app
 2. Enter your address as **User**. Leave **Client ID** and **Tenant** empty, then **Create mailbox**.
 3. **Sign in with Microsoft** opens a new tab. Choose the account and allow Sortroom access to your mail.
 4. **Back to Sortroom.** If the admin UI runs on another computer, the tab ends on an error page at `http://localhost…`. That is expected: copy its whole address into the field Sortroom shows. If you use the UI on the Docker host itself, it comes back by itself.
-5. **Save & check** in the mailbox's settings logs in and lists the target folders.
+5. **Check connection** in the mailbox's settings (section *Connection*) logs in and lists the target folders.
 
 Sortroom keeps only the token of the sign-in in the mailbox's `secrets.toml`. Microsoft offers no way to revoke it from Sortroom. To end the access, remove Sortroom under [account.live.com/consent/Manage](https://account.live.com/consent/Manage) (personal accounts) or [myapplications.microsoft.com](https://myapplications.microsoft.com/) (work accounts).
 
