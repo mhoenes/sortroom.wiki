@@ -86,7 +86,7 @@ docker rm -f sortroom
 sh run.sh   # the docker run command from above
 ```
 
-- **Versions:** `docker-compose.yml` uses `ghcr.io/mhoenes/sortroom:latest`, the latest release. To stay on one version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.17` (only patch updates) or `:0.17.0` (exactly this one) in `.env`. `:edge` follows the development branch – only for trying out what is not released yet.
+- **Versions:** `docker-compose.yml` uses `ghcr.io/mhoenes/sortroom:latest`, the latest release. To stay on one version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.17` (only patch updates) or `:0.17.1` (exactly this one) in `.env`. `:edge` follows the development branch – only for trying out what is not released yet.
 - **Minor versions:** read [[Upgrading]] before you update to a new minor version.
 
 ## Backup
