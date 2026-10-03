@@ -73,7 +73,8 @@ At the bottom of the sidebar:
 - the UI language and appearance (automatic, light or dark)
 - the classification endpoint, model, text length, timeout and pause between requests
 - the API key
+- **Mail**: an SMTP account for a note when a scheduled task fails and a daily summary (see [[Schedule and maintenance]])
 
-**Save & check** sends the model one sample mail.
+**Save & check** sends the model one sample mail; **Save & send a test mail** tests the mail account.
 
 **Log out everywhere** (section *Sessions*) logs out every browser that is logged in, this one too – after using someone else's computer, or if a login may have been copied. A normal logout only ends the session of its own browser.

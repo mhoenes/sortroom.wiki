@@ -11,6 +11,14 @@ Sortroom can't write the folder. When the container starts it gives `config/`, `
 **The container doesn't start: "PUID='0' is not allowed"**
 Sortroom never runs as root. Use the user that owns the folders.
 
+## Mail from Sortroom
+
+**The test mail fails**
+The message names the server's reason. Check server, port and encryption together (587 with STARTTLS, 465 with SSL/TLS), and the login. Many providers need an app password for this, like for IMAP, and only accept your own address as *From*.
+
+**No daily summary**
+It comes once a day after the set time, and not on a day with nothing to report. The container log says *daily summary: nothing to report today*, or why sending failed. A failed attempt isn't repeated the same day.
+
 ## Logins and sign-in
 
 **"not set: IMAP password (mailbox settings) …"**

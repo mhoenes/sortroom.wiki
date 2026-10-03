@@ -57,7 +57,7 @@ docker run -d --name sortroom --restart unless-stopped \
 
 - `-p 8765:8765` publishes the admin UI; `-p 127.0.0.1:8765:8765` only on the host itself (see *Keep the admin UI private*). `UI_PORT` in `.env` only applies to Compose: change the first number here instead.
 - `TZ` is your time zone.
-- The image is named on the command line; `SORTROOM_IMAGE` in `.env` only applies to Compose. Pin a version the same way, e.g. `ghcr.io/mhoenes/sortroom:0.16`.
+- The image is named on the command line; `SORTROOM_IMAGE` in `.env` only applies to Compose. Pin a version the same way, e.g. `ghcr.io/mhoenes/sortroom:0.17`.
 - Another user than 1000: `PUID` and `PGID` in `.env`, or `-e PUID=1002 -e PGID=1002`.
 - Keep the command, e.g. in a file `run.sh`: you need it again for every update.
 
@@ -86,7 +86,7 @@ docker rm -f sortroom
 sh run.sh   # the docker run command from above
 ```
 
-- **Versions:** `docker-compose.yml` uses `ghcr.io/mhoenes/sortroom:latest`, the latest release. To stay on one version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.16` (only patch updates) or `:0.16.0` (exactly this one) in `.env`. `:edge` follows the development branch – only for trying out what is not released yet.
+- **Versions:** `docker-compose.yml` uses `ghcr.io/mhoenes/sortroom:latest`, the latest release. To stay on one version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.17` (only patch updates) or `:0.17.0` (exactly this one) in `.env`. `:edge` follows the development branch – only for trying out what is not released yet.
 - **Minor versions:** read [[Upgrading]] before you update to a new minor version.
 
 ## Backup

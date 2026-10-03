@@ -22,6 +22,45 @@ A mailbox with **deletion rules** also has them applied once a day (see *Deletio
 
 The overview and the settings show when the next run is due. Changes apply without a restart. `SORTROOM_SCHEDULER=off` in the environment switches both schedules off for the whole container, e.g. for a second container that only serves the UI.
 
+## Mail from Sortroom
+
+Sortroom can send its own mail over one SMTP account, for all mailboxes, to one recipient. Set it up under **Global settings → Mail** and press **Save & send a test mail**; a failure shows the server's reason.
+
+- **SMTP server, port, encryption** – usually STARTTLS on port 587, or SSL/TLS on port 465. *None* only for a mail server in your own network.
+- **User and password** – usually your full address; the password is stored in `config/secrets.toml` like the API key and never shown again.
+- **From, To** – many providers only accept your own address as sender.
+- **Address of this interface** – e.g. `http://nas:8765`. Then the mails link to the pages they are about; without it there are no links.
+
+Two kinds of mail, each switched on separately:
+
+**A note when a scheduled task fails.** When a scheduled run, reconcile or the deletion rules of a mailbox can't work at all – the IMAP login fails, the model's key or credit is gone, the service is down, or the mailbox's login is missing – one mail with the reason. While the problem lasts nothing more comes; when the task works again, one more mail says so. Single mails that fail don't count: the next run retries them. Runs started by hand show their result right away and send nothing.
+
+**A daily summary** at the time you choose (default 07:00), one mail for all mailboxes. Per mailbox:
+- what waits under *To review*, with the model's suggestions;
+- mail starred in the last 24 hours;
+- offers that expire today or tomorrow;
+- runs with errors in the last 24 hours.
+
+Each list names at most 5 mails. On a day with nothing to report no mail comes.
+
+If the recipient is a mailbox Sortroom sorts, these mails get sorted too. A sender rule for the From address that leaves them in the inbox keeps them where you see them (see [[Categories]]).
+
+In `config.toml` (the password goes in `secrets.toml`, `[smtp] password`):
+
+```toml
+[mail]
+host = "smtp.example.com"
+port = 587
+security = "starttls"          # starttls, ssl or none
+user = "me@example.com"
+sender = "Sortroom <me@example.com>"
+recipient = "me@example.com"
+ui_url = "http://nas:8765"
+notify_failures = true
+digest = true
+digest_time = "07:00"
+```
+
 ## Try it first
 
 To see what Sortroom would do without moving anything, choose either:

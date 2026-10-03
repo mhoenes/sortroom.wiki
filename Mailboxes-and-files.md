@@ -3,8 +3,8 @@
 Each mailbox lives in its own folder with its own settings, login, log and reports:
 
 ```
-config/config.toml        # shared: endpoint and model ([classifier]), UI language and appearance
-config/secrets.toml       # the API key
+config/config.toml        # shared: endpoint and model ([classifier]), UI language and appearance, mail ([mail])
+config/secrets.toml       # the API key and the SMTP password
 mailboxes/
   me-example-com/
     mailbox.toml          # name, [imap], [rules], [schedule], [[sender_rules]], [categories.*]
@@ -30,7 +30,7 @@ They are set in the UI and stored in plain text, readable only by the container 
 - **Write-only fields:** a stored password, secret or key is never shown again. Leave the field empty to keep it.
 - **Where they are stored:**
   - `mailboxes/<id>/secrets.toml` – the mailbox's IMAP user and password; with an OAuth sign-in the client secret (Google) and the token of the sign-in instead of a password.
-  - `config/secrets.toml` – the API key of the classification endpoint.
+  - `config/secrets.toml` – the API key of the classification endpoint, and the SMTP password if Sortroom sends mail.
 - **When they apply:** they are read at the start of every run, so a change needs no restart.
 - **Backup:** they are not copied as `.bak` and are excluded from git and the Docker build – **include them in your backup**.
 
@@ -38,8 +38,9 @@ They are set in the UI and stored in plain text, readable only by the container 
 
 | Path | What |
 |---|---|
-| `config/config.toml` | shared settings: endpoint, model, UI language and appearance |
-| `config/secrets.toml` | the API key (mode 0600) |
+| `config/config.toml` | shared settings: endpoint, model, UI language and appearance, mail |
+| `config/secrets.toml` | the API key and the SMTP password (mode 0600) |
+| `mailboxes/.digest-sent` | the day the daily summary was last sent |
 | `mailboxes/<id>/mailbox.toml` | a mailbox's settings; `.bak` is the previous version |
 | `mailboxes/<id>/secrets.toml` | the mailbox's login: password, or OAuth client secret and token (mode 0600) |
 | `mailboxes/<id>/data/state.db` | SQLite log of every processed mail and run (runs are kept 180 days), what each run changed (for undo), the corrections and the senders' unsubscribe links |
