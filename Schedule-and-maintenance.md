@@ -18,6 +18,8 @@ reconcile_hours = 24      # … once a day
   - It only reads the mailbox, waits for a run in progress and runs independently of sorting.
   - A reconcile started by hand counts too, and so does its time after a restart.
 
+A mailbox with **deletion rules** also has them applied once a day (see *Deletion rules* below).
+
 The overview and the settings show when the next run is due. Changes apply without a restart. `SORTROOM_SCHEDULER=off` in the environment switches both schedules off for the whole container, e.g. for a second container that only serves the UI.
 
 ## Try it first
@@ -42,6 +44,7 @@ All of these are on the **Maintenance** page. Each runs in the background under 
 | **Rename a category key** | in the settings and in the log |
 | **Recheck expiry dates** | finds deadlines for offers sorted before expiry tracking was switched on |
 | **Reconcile the log with the mailbox** | marks mails you deleted as "no longer in the mailbox" and notes mails you filed by hand; trash, spam, sent and drafts don't count |
+| **Apply the deletion rules** | moves old mail into the trash according to the mailbox's deletion rules (see below) |
 | **Undo a run** | lists the mails of a run, backfill or re-sort; moves the chosen ones back where they came from and removes the stars it set |
 
 Some details:
@@ -49,6 +52,37 @@ Some details:
 - **Re-sort a folder** only moves mail the model confidently assigns to a category with a *different* folder. Uncertain mail and mail of inbox categories stays; stars aren't changed. The expired-offers folder can't be re-sorted.
 - **Move a category into its folder** uses the log and makes no model requests.
 - **Reconcile** also reads the unsubscribe links of already sorted mail for the *Senders* page, and notices mails you moved from the model's folder into another category's folder, or back into the inbox, for the correction rate on the *Categories* page (see [[Admin UI]]).
+
+## Deletion rules
+
+Folders such as Promotions or the expired-offers folder fill up over time. A deletion rule empties a folder by itself: mail that arrived on the server more than the given number of days ago goes to the **trash** of the mailbox. It isn't deleted for real, so it can be taken back from the trash until the trash is emptied.
+
+Set them up under **Settings → Deletion rules**, one row per folder:
+- **Folder** – any folder, not only the categories' folders. The inbox, trash, spam, sent and drafts, and views like Gmail's "All Mail", can't have a rule.
+- **Older than (days)** – counted from the arrival on the server, so mail Sortroom never sorted is covered too.
+- **Only read** – unread mail stays.
+- **Starred too** – without it, starred mail always stays.
+
+The rules run **once a day** by themselves for every mailbox that has any, independent of the sorting schedule, and by hand under **Maintenance → Apply the deletion rules**. Try a **dry run** there first: its log lists, per rule, how many mails would go, with a few of them (date, sender, subject).
+
+- **The trash folder** is the one the server marks as trash (`\Trash`), otherwise found by its name ("Trash", "Papierkorb", "Deleted Items" …). Without one, the rules don't run and the job says why.
+- **At most 1000 mails per run**; the rest follows the next day.
+- Mails a rule moved count as "no longer in the mailbox" in the log. The run shows up in the run log as *Deletion rules*.
+- New mailboxes start without rules.
+
+In `mailbox.toml`:
+
+```toml
+[[delete_rules]]
+folder = "INBOX/Promotions"
+days = 30
+only_read = true      # optional
+starred = false       # optional: starred mail stays
+
+[[delete_rules]]
+folder = "INBOX/Promotions/Expired"
+days = 7
+```
 
 ## Undoing a run
 

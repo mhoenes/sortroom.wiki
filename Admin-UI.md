@@ -11,6 +11,7 @@ The sidebar lists your mailboxes; the badge shows how many mails are waiting for
 - mail to review
 - this month's cost
 - the uncertain mails
+- **Suggestions** from your corrections, when there are any: sender rules to create, and categories whose description may be too vague (see [[Categories]])
 - the received mail of the last 7 days by folder
 - the recent runs, with **Show** for each run that can be undone: its mails, to undo all or some of them (see [[Schedule and maintenance]])
 

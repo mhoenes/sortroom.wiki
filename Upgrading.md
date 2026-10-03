@@ -1,6 +1,13 @@
 Sortroom is in beta. A new **minor** version (e.g. 0.11 → 0.12) can change settings, files or the HTTP API in a way that needs action after the update. Every such change is listed here, newest first. **Patch** versions (e.g. 0.12.0 → 0.12.1) need nothing.
 
-To update: `docker compose pull && docker compose up -d` – with `docker run`, see *Updating* on [[Installation]]. To stay on a version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.15` in `.env`.
+To update: `docker compose pull && docker compose up -d` – with `docker run`, see *Updating* on [[Installation]]. To stay on a version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.16` in `.env`.
+
+## To 0.16
+
+Nothing to do. New:
+- **Deletion rules** move old mail out of folders such as Promotions into the trash, once a day. There are none until you set them up (Settings → Deletion rules). See [[Schedule and maintenance]].
+- **Suggestions** from your corrections on the overview: sender rules, and descriptions that may be too vague. See [[Categories]].
+- The log (`state.db`) gets one more step on first start, a table for dismissed suggestions. A log from 0.16 is refused by older versions.
 
 ## To 0.15.2
 
