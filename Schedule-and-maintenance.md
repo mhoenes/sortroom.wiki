@@ -26,7 +26,7 @@ The overview and the settings show when the next run is due. Changes apply witho
 
 ## Mail from Sortroom
 
-Sortroom can send its own mail over one SMTP account, for all mailboxes, to one recipient. Set it up under **Global settings → Mail** and press **Save & send a test mail**; a failure shows the server's reason.
+Sortroom can send its own mail over one SMTP account, for all mailboxes, to one recipient. Set it up under **Global settings → Mail** and press **Save & send a test mail**; the result shows below the button, a failure with the server's reason.
 
 - **SMTP server, port, encryption** – usually STARTTLS on port 587, or SSL/TLS on port 465. *None* only for a mail server in your own network.
 - **User and password** – usually your full address; the password is stored in `config/secrets.toml` like the API key and never shown again.
@@ -37,13 +37,13 @@ Two kinds of mail, each switched on separately:
 
 **A note when a scheduled task fails.** When a scheduled run, reconcile or the deletion rules of a mailbox can't work at all – the IMAP login fails, the model's key or credit is gone, the service is down, or the mailbox's login is missing – one mail with the reason. While the problem lasts nothing more comes; when the task works again, one more mail says so. Single mails that fail don't count: the next run retries them. Runs started by hand show their result right away and send nothing.
 
-**A daily summary** at the time you choose (default 07:00), one mail for all mailboxes. Per mailbox:
+**A daily summary** at the time you choose (default 07:00), one HTML mail for all mailboxes, with a plain-text part for mail programs without HTML. Per mailbox:
 - what waits under *To review*, with the model's suggestions;
 - mail starred in the last 24 hours;
 - offers that expire today or tomorrow;
 - runs with errors in the last 24 hours.
 
-Each list names at most 5 mails. On a day with nothing to report no mail comes.
+Each list names at most 5 mails, with sender and time. With the address of this interface set, each list links to its page and each subject opens that mail in the admin UI. On a day with nothing to report no mail comes.
 
 If the recipient is a mailbox Sortroom sorts, these mails get sorted too. A sender rule for the From address that leaves them in the inbox keeps them where you see them (see [[Categories]]).
 

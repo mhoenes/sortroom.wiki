@@ -1,6 +1,10 @@
 Sortroom is in beta. A new **minor** version (e.g. 0.11 → 0.12) can change settings, files or the HTTP API in a way that needs action after the update. Every such change is listed here, newest first. **Patch** versions (e.g. 0.12.0 → 0.12.1) need nothing.
 
-To update: `docker compose pull && docker compose up -d` – with `docker run`, see *Updating* on [[Installation]]. To stay on a version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.17` in `.env`.
+To update: `docker compose pull && docker compose up -d` – with `docker run`, see *Updating* on [[Installation]]. To stay on a version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.18` in `.env`.
+
+## To 0.18
+
+Nothing to do. The **daily summary** is now an HTML mail: one card per mailbox, and with the address of the interface set (Global settings → Mail) each subject opens that mail in the admin UI. Under **Global settings**, *Save & check* and *Save & send a test mail* moved into the Model and Mail sections and show their result there.
 
 ## To 0.17
 
