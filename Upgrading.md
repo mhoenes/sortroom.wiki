@@ -1,6 +1,13 @@
 Sortroom is in beta. A new **minor** version (e.g. 0.11 → 0.12) can change settings, files or the HTTP API in a way that needs action after the update. Every such change is listed here, newest first. **Patch** versions (e.g. 0.12.0 → 0.12.1) need nothing.
 
-To update: `docker compose pull && docker compose up -d` – with `docker run`, see *Updating* on [[Installation]]. To stay on a version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.23` in `.env`.
+To update: `docker compose pull && docker compose up -d` – with `docker run`, see *Updating* on [[Installation]]. To stay on a version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.24` in `.env`.
+
+## To 0.24
+
+Nothing to do; the settings files and the log stay as they are. On the **login page**:
+- **Password managers** find a user name (`admin`, hidden) next to the password and offer to fill and save the login. A button at the end of the field shows or hides the password.
+- Sent here from a page, it says *Please log in to continue.* A wrong password marks the field. While the address is locked after failed logins, the field and the button are disabled.
+- Without `ADMIN_PASSWORD` it shows a notice with a link to [[Installation]] instead of an error. On a phone the keyboard no longer opens at once, and the button is busy while the login is checked.
 
 ## To 0.23
 

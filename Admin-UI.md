@@ -1,4 +1,4 @@
-The admin UI runs on port 8765 of the Docker host. You log in with `ADMIN_PASSWORD`. It is in English or German, set for everybody under **Global settings → Language**. It comes in light and dark: by default it follows the system setting of each device; **Global settings → Appearance** can fix it to light or dark.
+The admin UI runs on port 8765 of the Docker host. You log in with `ADMIN_PASSWORD`; a password manager can fill it, and a button shows the password while you type. It is in English or German, set for everybody under **Global settings → Language**. It comes in light and dark: by default it follows the system setting of each device; **Global settings → Appearance** can fix it to light or dark.
 
 The sidebar lists your mailboxes; the badge shows how many mails are waiting for review. For the selected mailbox it has these pages:
 
