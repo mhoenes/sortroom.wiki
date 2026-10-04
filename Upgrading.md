@@ -1,6 +1,14 @@
 Sortroom is in beta. A new **minor** version (e.g. 0.11 → 0.12) can change settings, files or the HTTP API in a way that needs action after the update. Every such change is listed here, newest first. **Patch** versions (e.g. 0.12.0 → 0.12.1) need nothing.
 
-To update: `docker compose pull && docker compose up -d` – with `docker run`, see *Updating* on [[Installation]]. To stay on a version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.24` in `.env`.
+To update: `docker compose pull && docker compose up -d` – with `docker run`, see *Updating* on [[Installation]]. To stay on a version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.25` in `.env`.
+
+## To 0.25
+
+Nothing to do; the settings files and the log stay as they are. In the admin UI:
+- **Maintenance:** the real button of each task is named after it (*Sort now*, *Sort older mails*, *Apply rules* …) instead of *Run*, and every task that moves mail asks first – the six sorting, re-sorting, rules, move and expiry tasks; reconciling doesn't, as it changes nothing on the server. What is used often comes first (sorting, *Undo a run*, looking after the mailbox); re-sorting a folder, expiry dates, moving a category and the renames are folded under **More tasks**. Recent jobs are below the tasks (on top while one runs). In German the backfill is called *Nachsortieren*.
+- **Job page:** while a job runs only its state and the new log lines are fetched, no more reloading every 3 seconds. A failure says what it points to (connection, AI service) with the way there. The log marks warnings and errors, can show only those and be copied. *Run for real now* after a dry run asks with the number of mails the dry run counted.
+- **Category test:** the page leads with what the draft would file differently, says what the sample was and gives a verdict in words; the unchanged mails are folded. A new category or one without mails says why there is little to show.
+- A page of the UI that fails (for example a job gone after a restart) shows an error page with the way on instead of `{"detail": …}`; the HTTP API is unchanged.
 
 ## To 0.24
 

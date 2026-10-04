@@ -56,7 +56,7 @@ The categories of the mailbox, with the number of mails in the last 30 days (a c
 - the star: never, when action is needed, or always
 - whether to track expiry dates, and a folder for expired offers
 
-**Test with the model**, right below the description, checks a draft before you save it; back from the test, the whole form is as you left it, not saved yet. **↑ / ↓** beside the heading change the order of the categories in all lists. See [[Categories]].
+**Test with the model**, right below the description, checks a draft before you save it; the result leads with what would be filed differently and says what the sample was; back from the test, the whole form is as you left it, not saved yet. **↑ / ↓** beside the heading change the order of the categories in all lists. See [[Categories]].
 
 ## Rules
 
@@ -66,7 +66,9 @@ Everything Sortroom does by your rules, without asking the model – one form, o
 
 ## Maintenance
 
-Runs by hand and repairs, each as a background job with its own log. Every task has a **Dry run** that changes nothing. See [[Schedule and maintenance]].
+Runs by hand and repairs, each as a background job with its own log. Every task has a **Dry run** that changes nothing; the real button is named after the task (*Sort now*, *Apply rules* …) and asks first when the task moves mail. Sorting, **Undo a run** and looking after the mailbox come first; re-sorting a folder, expiry dates, moving a category and the renames are folded under **More tasks**. See [[Schedule and maintenance]].
+
+**A job's page** shows its state and the log while it runs (no reloading), says in words what a failure points to, marks warnings and errors in the log (*Problems only*, *Copy log*) and, after a dry run, offers *Run for real now* with the number of mails it counted.
 
 ## Settings
 

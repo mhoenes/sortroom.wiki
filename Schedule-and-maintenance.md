@@ -73,7 +73,7 @@ A dry run doesn't mark mail as processed, so each one classifies the same mail a
 
 ## Maintenance tasks
 
-All of these are on the **Maintenance** page. Each runs in the background under the mailbox's lock, has a **Dry run** and shows its log. Jobs are listed until the container restarts. On the command line see [[Command line]].
+All of these are on the **Maintenance** page (re-sorting, expiry dates, moving a category and the renames under **More tasks**). Each runs in the background under the mailbox's lock, has a **Dry run** and shows its log; the task that moves mail asks before it runs for real. Jobs are listed until the container restarts. On the command line see [[Command line]].
 
 | Task | What it does |
 |---|---|
