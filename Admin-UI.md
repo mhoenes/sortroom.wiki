@@ -6,16 +6,15 @@ The sidebar lists your mailboxes; the badge shows how many mails are waiting for
 
 ![Overview of a mailbox](https://raw.githubusercontent.com/mhoenes/sortroom/main/docs/screenshots/overview.png)
 
-- the last and the next run
-- mail sorted today, and the share of the model's decisions of the last 30 days you corrected by hand
-- mail to review
-- this month's cost
-- the uncertain mails
+- below the title what the mailbox is doing: the schedule (a link to switch it on when it is off) and the waiting time
+- an **error of today**, when no later run made it good: what it said, what it means, and **Check the connection** or **Check the AI service**
+- four figures, each with one period, each a link to what is behind it: the last run (Maintenance), starred mail of 7 days, the share of the model's decisions of 30 days you corrected by hand (Categories) and this month's cost (the AI service)
+- mail to review: **Start reviewing** opens the newest uncertain mail on the Mails page, and **Accept** in a row takes its suggestion (where the category has a folder); with nothing to review it says so
 - **Suggestions** from your corrections, when there are any: sender rules to create, and categories whose description may be too vague (see [[Categories]])
-- the received mail of the last 7 days by folder
-- the recent runs, with **Show** for each run that can be undone: its mails, to undo all or some of them (see [[Schedule and maintenance]])
+- the received mail of the last 7 days by folder; each bar opens those mails
+- the runs: today in one line (runs, mails moved, errors), the runs worth a look of the last 7 days (with errors, and everything but scheduled runs) with their messages and **Undo …**, and the latest runs folded (see [[Schedule and maintenance]])
 
-**All mailboxes** at the top of the sidebar shows the same key figures for every mailbox.
+**All mailboxes** at the top of the sidebar has a card per mailbox, the ones with an open error first, with its error and the way out. A line below the title sums up sorted today, to review and the cost. A card's button is **Review (n)** when there is something to review, and says when a mailbox has no login yet.
 
 ## Mails
 

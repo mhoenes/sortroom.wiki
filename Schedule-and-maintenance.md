@@ -127,12 +127,12 @@ days = 7
 
 ## Undoing a run
 
-Every live run, backfill and re-sort notes which mails it sorted, where they came from and how their log entry looked before. Each run that can be undone has its own page: open it with **Show** next to the run under *Recent runs* on the overview, or pick the run under **Maintenance → Undo a run** and click **Show its mails**.
+Every live run, backfill and re-sort notes which mails it sorted, where they came from and how their log entry looked before. Each run that can be undone has its own page: open it with **Undo …** next to the run on the overview, or pick the run under **Maintenance → Undo a run** and click **Show its mails**.
 
-The page lists every mail of the run: received date, subject and sender, where the run took it from and put it, and whether it can still be undone or why not. The mails that can be undone are ticked; untick the ones to keep, then start a **Dry run** or **Undo the chosen mails**. Mails left out can still be undone later.
+The page says what the run did ("4 to Finance, 2 to Purchases …") and lists every mail of it: received date, subject and sender, and where undoing takes it back ("Finance → **Inbox**", with "star removed" where the run set one). A mail that can't go back any more is faint, with why. The mails that can be undone are ticked; the buttons above the list choose all of them or just those the run put into one folder (e.g. when one category's description was wrong). Start a **Dry run**, or **Undo the chosen mails**, which asks first: it can't be undone itself. Mails left out can still be undone later. On a phone each mail is one block.
 
 - The mails go back to the inbox, or for a re-sort back into the re-sorted folder, where they also get their previous category back. The stars the run set are removed.
-- Afterwards they stay where they are and aren't sorted again. With **Sort them again at the next run** they leave the log instead, so the next run sorts them with the current categories. The next run only looks at the last `lookback_days`; older mail needs a backfill.
+- *Afterwards* is a choice: they stay in the inbox and aren't sorted again, or with **Sort them again at the next run** they leave the log, so the next run sorts them with the current categories. The next run only looks at the last `lookback_days`; the page says how many chosen mails are older, and those need a backfill.
 - Mails that changed since stay as they are: moved or deleted by you, corrected on the Mails page, sorted again by a later run, or moved to the expired folder. Expired offers the run moved are not brought back.
 - Each mail of a run can be undone once, as long as the run is in the run log (180 days). The undo shows up there as its own entry. Runs from before version 0.13 can't be undone.
 - If moving some mails fails, those stay undoable and the undo can be started again.

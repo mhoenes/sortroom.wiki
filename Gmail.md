@@ -25,7 +25,7 @@ The names are those of the Google Cloud console; they may differ slightly.
 ### Add the mailbox
 
 1. **Add mailbox → Gmail.** The server (`imap.gmail.com:993`) and the sign-in method are set by the type.
-2. Enter your Gmail address as **User**, plus the **client ID** and **client secret**, then **Create mailbox**.
+2. Three steps stand above the fields (your OAuth app, its client ID and secret, the sign-in). Enter your Gmail address as **User**, plus the **client ID** and **client secret**, then **Create mailbox**.
 3. **Sign in with Google** opens a new tab.
    - Choose the account.
    - Google warns that it *hasn't verified this app*. That is about your own app; continue via **Advanced → Go to Sortroom**.

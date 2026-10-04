@@ -1,6 +1,15 @@
 Sortroom is in beta. A new **minor** version (e.g. 0.11 → 0.12) can change settings, files or the HTTP API in a way that needs action after the update. Every such change is listed here, newest first. **Patch** versions (e.g. 0.12.0 → 0.12.1) need nothing.
 
-To update: `docker compose pull && docker compose up -d` – with `docker run`, see *Updating* on [[Installation]]. To stay on a version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.21` in `.env`.
+To update: `docker compose pull && docker compose up -d` – with `docker run`, see *Updating* on [[Installation]]. To stay on a version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.22` in `.env`.
+
+## To 0.22
+
+Nothing to do; the settings files and the log stay as they are. In the admin UI:
+- **Overview:** an error of today shows its message and what to do about it (*Check the connection*, *Check the AI service*), and only while no later run made it good. *To review* has **Start reviewing** and an **Accept** in each row. The figures each name one period and lead to what is behind them; the runs card shows today in one line and only the runs worth a look.
+- **All mailboxes:** a mailbox with an open error comes first and shows it on its card. The sums are one line below the subtitle, and a card's button is **Review (n)** when there is something to review.
+- **Undo a run:** the mails of a run are one block each on a phone; **Undo the chosen mails** asks first; the mails can be chosen by where the run put them; and *Afterwards* is a visible choice (leave them in the inbox, or sort them again at the next run).
+- **Add mailbox:** **Check connection** before creating (IMAP login with password), required fields marked and errors at their field, three numbered steps, and the standard categories as the default.
+- Buttons: a plain button is filled and has no frame now, so it no longer looks like a field.
 
 ## To 0.21
 
