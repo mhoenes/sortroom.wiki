@@ -61,7 +61,7 @@ The categories of the mailbox, with the number of mails in the last 30 days (a c
 ## Rules
 
 Everything Sortroom does by your rules, without asking the model – one form, one **Save rules**:
-- **Sender rules** – where mail from a sender goes, before the model is asked (see [[Categories]]).
+- **Sender rules** – where mail from a sender goes, before the model is asked (see [[Categories]]). The first matching rule wins and the order of the rows is the order of the check: **↑ / ↓** move a rule. Under each rule: what it matches in words, how many mails of the last 30 days it catches (from the log, saved or not), and *Never reached* when a rule above takes everything it would. A rule can also be made from a mail on the Mails page, on Subscriptions and from the Overview's suggestions.
 - **Deletion rules** – what goes to the trash after a time, with a **Dry run** of the rules as they are in the table, saved or not (see [[Schedule and maintenance]]).
 
 ## Maintenance

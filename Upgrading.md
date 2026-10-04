@@ -1,6 +1,14 @@
 Sortroom is in beta. A new **minor** version (e.g. 0.11 → 0.12) can change settings, files or the HTTP API in a way that needs action after the update. Every such change is listed here, newest first. **Patch** versions (e.g. 0.12.0 → 0.12.1) need nothing.
 
-To update: `docker compose pull && docker compose up -d` – with `docker run`, see *Updating* on [[Installation]]. To stay on a version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.22` in `.env`.
+To update: `docker compose pull && docker compose up -d` – with `docker run`, see *Updating* on [[Installation]]. To stay on a version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.23` in `.env`.
+
+## To 0.23
+
+Nothing to do; the settings files and the log stay as they are. On the **Rules** page:
+- **Order:** the sender rules are checked from top to bottom and the first match wins; each rule has ↑ ↓ buttons now (before, you had to delete a rule and type it again).
+- **What a rule does:** under each sender rule it says in words what it matches and how many mails of the last 30 days it catches (from the log, also for rules not saved yet). A rule that a rule above takes entirely says *Never reached*.
+- **Phone:** each rule is a block; an error is shown at the field of its rule, and the dry run goes to it.
+- **Deletion rules:** a changed rule reminds you of the dry run before you save; a dry run that can't reach the mailbox says so.
 
 ## To 0.22
 
