@@ -50,13 +50,14 @@ The links are read when mail is sorted, and for mail sorted before when the log 
 
 ![Categories page with the Promotions category open](https://raw.githubusercontent.com/mhoenes/sortroom/main/docs/screenshots/categories.png)
 
-The categories of the mailbox, with the number of mails in the last 30 days and the share of them you **corrected** by hand (see [[Categories]]). For each one you set:
-- its name and the description the model reads
-- its target folder
-- whether to star mail (always, or when action is needed)
+The categories of the mailbox, with the number of mails in the last 30 days (a click shows them on the Mails page) and the share of them you **corrected** by hand (see [[Categories]]). Marks after the name show the star (filled: always, faint: when action is needed) and expiry tracking; a folder that differs from the name stands out. For each category you set:
+- its name – a new category's key is made from it; later the key is renamed under Maintenance
+- the description the model reads; the field grows with it and counts the 4000 characters
+- its target folder – the known folders are offered, and a new one is pointed out, since Sortroom creates it on the first run
+- the star: never, when action is needed, or always
 - whether to track expiry dates, and a folder for expired offers
 
-**Test with the model** checks a draft description before you save it. See [[Categories]].
+**Test with the model**, right below the description, checks a draft before you save it; back from the test, the whole form is as you left it, not saved yet. **↑ / ↓** beside the heading change the order of the categories in all lists. See [[Categories]].
 
 ## Rules
 

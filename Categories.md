@@ -6,7 +6,7 @@
 2. **What it sends.** In one request the model gets sender, recipient, subject, attachment names, whether it is a mailing list, and up to 3000 characters of the cleaned text.
 3. **What it answers.** Which category fits and how sure it is, and whether the mail needs action from you. For categories with expiry tracking it also answers whether the mail is a time-limited offer and when it ends. The model can only choose among your categories.
 4. **Moving.** Confidence ≥ `min_confidence` (0.70) moves the mail to the category's folder. Below that it stays in the inbox and shows up under *To review*.
-5. **Starring.** "Needs action" ≥ 0.80 in a category with **Star when action is needed**, or a category with **Always star**, flags the mail.
+5. **Starring.** "Needs action" ≥ 0.80 in a category with the star **When action is needed**, or a category with the star **Always**, flags the mail.
 6. **Read state.** Mail is read with `BODY.PEEK`, so unread mail stays unread.
 
 `max_per_run` (200) caps the model requests per run, which limits the cost if a lot of mail arrives at once. With the default model on OpenRouter a mail costs roughly $0.00002.

@@ -1,6 +1,13 @@
 Sortroom is in beta. A new **minor** version (e.g. 0.11 → 0.12) can change settings, files or the HTTP API in a way that needs action after the update. Every such change is listed here, newest first. **Patch** versions (e.g. 0.12.0 → 0.12.1) need nothing.
 
-To update: `docker compose pull && docker compose up -d` – with `docker run`, see *Updating* on [[Installation]]. To stay on a version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.20` in `.env`.
+To update: `docker compose pull && docker compose up -d` – with `docker run`, see *Updating* on [[Installation]]. To stay on a version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.21` in `.env`.
+
+## To 0.21
+
+Nothing to do; the settings files stay as they are. On the **Categories** page:
+- The star is one choice, **Never / When action is needed / Always**, instead of two checkboxes. In `mailbox.toml` it is still `flag` and `flag_on_action`.
+- A new category starts with its name; the key is made from it.
+- **↑ / ↓** beside a category's heading change the order of the categories in all lists. They rearrange the `[categories.…]` tables in `mailbox.toml`; a comment directly above a category's header stays with the one before.
 
 ## To 0.20
 
