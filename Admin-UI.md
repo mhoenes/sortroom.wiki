@@ -21,20 +21,28 @@ The sidebar lists your mailboxes; the badge shows how many mails are waiting for
 
 ![Mails page with the detail panel of an uncertain mail](https://raw.githubusercontent.com/mhoenes/sortroom/main/docs/screenshots/mails.png)
 
-Everything Sortroom processed. You can search and filter by category, folder, period, uncertain, starred and deleted mail. Click a mail to open its detail panel (beside the list; on a tablet over its right edge, on a phone above it; **Escape** closes it):
+Everything Sortroom processed, with the sender's display name beside the address. You can search (sender, name or subject) and filter by category, folder, period, uncertain, starred and deleted mail; on a phone the filters fold into **Filters**. Where a mail is not in its category's folder, the list says where it is. Click a row to open the mail's details (beside the list; on a tablet over it, on a phone above it; **Escape** closes them, **j** / **k** or the arrows go to the next and the previous mail):
 
-- **Accept** – move an uncertain mail to the suggested category.
-- **Correct** – put a mail into another category; it is logged as "by hand".
+- on top what was decided and why: by the model with its confidence, by a sender rule or by hand; the rest under **More details**
+- **Accept** – move an uncertain mail to the suggested category, then on to the next mail.
+- **Correct** – put a mail into another category (logged as "by hand"), then on to the next mail.
+- **Star** – set or remove the star, on the server too.
+- **all from this sender** – the list of the sender's mails.
 - **Valid until** – set or clear an offer's expiry date.
 - **Create a sender rule** – from the mail's sender.
 
-## Senders
+## Subscriptions
 
-The senders whose mails carry an unsubscribe link (the `List-Unsubscribe` header), by the number of mails in the last 90 days, with their most frequent category and last mail. A filter narrows the list to one category.
+The senders whose mails carry an unsubscribe link (the `List-Unsubscribe` header), by the number of mails in the last 90 days, with their name, most frequent category and last mail. You can search for a name or address and filter by category and status:
+- **To do** (the default) – not unsubscribed yet, or mail still comes after you did; those come first.
+- **Mail despite unsubscribing**, **Unsubscribed**, **All**.
 
-- **Unsubscribe** – for senders that offer one-click unsubscribe (RFC 8058). After you confirm, Sortroom sends the unsubscribe request to the sender's server; the confirmation names that server. It only goes to public https addresses, never into your own network. See [PRIVACY.md](https://github.com/mhoenes/sortroom/blob/main/PRIVACY.md).
-- **Open link** / **Write mail** – for the other senders: unsubscribe on their page or by mail yourself, then **Mark as unsubscribed**.
-- Afterwards the list shows **Unsubscribed on …** and, if mail still comes, how many since. **Reset** takes the mark back.
+Each sender has one **Unsubscribe**:
+- Where the sender offers one-click unsubscribe (RFC 8058), Sortroom sends the request after you confirm; the confirmation names the server it goes to. It only goes to public https addresses, never into your own network. See [PRIVACY.md](https://github.com/mhoenes/sortroom/blob/main/PRIVACY.md).
+- Otherwise it opens the sender's unsubscribe page or mail; afterwards the row asks **Done?** to **Mark as unsubscribed**. That and *or by mail* are also behind **⋯**.
+- Senders whose mail was sorted as suspicious get no Unsubscribe: it would only tell them the address is read.
+
+The status shows **Unsubscribed** with the date and, if mail still comes, how many since; **Not unsubscribed** takes the mark back. Below the category: the sender rule that applies, or **Create a rule**, which opens [Rules](#rules) with a new row for the address to check and save. After an action the page comes back at the sender's row, with how it went.
 
 The links are read when mail is sorted, and for mail sorted before when the log is reconciled.
 

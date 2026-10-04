@@ -1,6 +1,13 @@
 Sortroom is in beta. A new **minor** version (e.g. 0.11 → 0.12) can change settings, files or the HTTP API in a way that needs action after the update. Every such change is listed here, newest first. **Patch** versions (e.g. 0.12.0 → 0.12.1) need nothing.
 
-To update: `docker compose pull && docker compose up -d` – with `docker run`, see *Updating* on [[Installation]]. To stay on a version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.19` in `.env`.
+To update: `docker compose pull && docker compose up -d` – with `docker run`, see *Updating* on [[Installation]]. To stay on a version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.20` in `.env`.
+
+## To 0.20
+
+Nothing to do; the settings files stay as they are. The log gets a column for the senders' display names by itself.
+- The **Senders** page is now **Subscriptions**, at `/ui/m/<mailbox>/subscriptions`. The old address `/senders` is gone: update a bookmark.
+- Mails show the sender's **display name** beside the address. For mail sorted before, the names come with the next reconcile (daily, or *Reconcile the log with the mailbox* under Maintenance).
+- On the **Mails** page, *Accept* and *Correct* open the next mail of the list, and the details can set or remove the star.
 
 ## To 0.19
 

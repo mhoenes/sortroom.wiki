@@ -92,7 +92,7 @@ Some details:
 - **Backfill** works month by month, newest first, in batches of `max_per_run`. It can be stopped and continues where it left off. Expired offers go straight to the expired folder.
 - **Re-sort a folder** only moves mail the model confidently assigns to a category with a *different* folder. Uncertain mail and mail of inbox categories stays; stars aren't changed. The expired-offers folder can't be re-sorted.
 - **Move a category into its folder** uses the log and makes no model requests.
-- **Reconcile** also reads the unsubscribe links of already sorted mail for the *Senders* page, and notices mails you moved from the model's folder into another category's folder, or back into the inbox, for the correction rate on the *Categories* page (see [[Admin UI]]).
+- **Reconcile** also reads the unsubscribe links and the senders' display names of already sorted mail for the *Subscriptions* page and the mail lists, and notices mails you moved from the model's folder into another category's folder, or back into the inbox, for the correction rate on the *Categories* page (see [[Admin UI]]).
 
 ## Deletion rules
 
