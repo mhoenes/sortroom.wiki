@@ -5,7 +5,7 @@ To update: `docker compose pull && docker compose up -d` – with `docker run`, 
 ## To 0.27
 
 Nothing to do; the settings files and the log stay as they are.
-- **All mailboxes:** a long mailbox name stays in its card. A mailbox without a login shows *Not set up*, no figures, and *Add the login* as its button. A notice on top says when no API key for the AI service is saved, as then nothing is sorted. Only a figure that counts something is a link (the cost isn't one), the cards are as high as their content, and on a phone **Add mailbox** is below the cards.
+- **All mailboxes:** a long mailbox name stays in its card. A mailbox without a login shows *Not set up*, no figures, and *Add the login* as its button. A notice on top says when no API key for the AI service is saved, as then nothing is sorted. Only a figure that counts something is a link (the cost isn't one), the cards are as high as their content, and on a phone **Add mailbox** is below the cards. The cards no longer show the server (0.27.1); it is in the mailbox's settings.
 - **Daily summary mail:** each group (*To review*, *Starred* …) is a tinted band with an accent bar, so it is easy to see where a new group begins, and sender addresses no longer show as blue underlined links.
 
 ## To 0.26
