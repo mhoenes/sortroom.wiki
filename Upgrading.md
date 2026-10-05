@@ -1,6 +1,12 @@
 Sortroom is in beta. A new **minor** version (e.g. 0.11 → 0.12) can change settings, files or the HTTP API in a way that needs action after the update. Every such change is listed here, newest first. **Patch** versions (e.g. 0.12.0 → 0.12.1) need nothing.
 
-To update: `docker compose pull && docker compose up -d` – with `docker run`, see *Updating* on [[Installation]]. To stay on a version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.25` in `.env`.
+To update: `docker compose pull && docker compose up -d` – with `docker run`, see *Updating* on [[Installation]]. To stay on a version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.26` in `.env`.
+
+## To 0.26
+
+Nothing to do for most setups; the settings files and the log stay as they are.
+- **Mails page:** a box per mail and one for the whole page; while some are chosen a bar offers **Accept suggestions**, **Move to …** (a category or the inbox), **Star** and **Remove star**. See [[Admin UI]].
+- **Behind a reverse proxy in another container:** the lock after failed logins sees only the proxy's address (it did before, too). **Global settings → Sessions** now says so, and the log warns at the first failed login. To fix it, set `FORWARDED_ALLOW_IPS` in `.env` to the proxy's address or network and restart – see *Keep the admin UI private* on [[Installation]]. With the proxy on the host's own `127.0.0.1` nothing is needed.
 
 ## To 0.25
 

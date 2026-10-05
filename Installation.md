@@ -57,7 +57,7 @@ docker run -d --name sortroom --restart unless-stopped \
 
 - `-p 8765:8765` publishes the admin UI; `-p 127.0.0.1:8765:8765` only on the host itself (see *Keep the admin UI private*). `UI_PORT` in `.env` only applies to Compose: change the first number here instead.
 - `TZ` is your time zone.
-- The image is named on the command line; `SORTROOM_IMAGE` in `.env` only applies to Compose. Pin a version the same way, e.g. `ghcr.io/mhoenes/sortroom:0.25`.
+- The image is named on the command line; `SORTROOM_IMAGE` in `.env` only applies to Compose. Pin a version the same way, e.g. `ghcr.io/mhoenes/sortroom:0.26`.
 - Another user than 1000: `PUID` and `PGID` in `.env`, or `-e PUID=1002 -e PGID=1002`.
 - Keep the command, e.g. in a file `run.sh`: you need it again for every update.
 
@@ -70,7 +70,7 @@ The UI speaks plain HTTP on port 8765, on every network interface of the host. Y
 - Put it behind a reverse proxy with HTTPS and set `UI_SECURE_COOKIES=1`.
 - Publish it on the host itself only: change the port line in `docker-compose.yml` to `"127.0.0.1:8765:8765"`.
 
-Logins last 7 days; the login page says so. After 5 failed logins from one address within 15 minutes, further attempts are refused for a while. **Global settings → Log out everywhere** ends every session at once.
+Logins last 7 days; the login page says so. After 5 failed logins from one address within 15 minutes, further attempts are refused for a while. Behind a **reverse proxy in another container** (Traefik, nginx, Caddy on the Docker network) Sortroom sees only the proxy's address, so everybody shares one count: a few wrong passwords from anywhere lock you out too. Set `FORWARDED_ALLOW_IPS` in `.env` to the proxy's address or network (e.g. `172.18.0.2` or `172.18.0.0/16`) and restart the container, so the real client address from `X-Forwarded-For` is used. List only a proxy that is the only way to reach port 8765: a header anyone can set would let a guesser pick their own address. **Global settings → Sessions** says when this is needed, and the log warns at the first failed login. **Global settings → Log out everywhere** ends every session at once.
 
 ## Updating
 
@@ -86,7 +86,7 @@ docker rm -f sortroom
 sh run.sh   # the docker run command from above
 ```
 
-- **Versions:** `docker-compose.yml` uses `ghcr.io/mhoenes/sortroom:latest`, the latest release. To stay on one version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.25` (only patch updates) or `:0.25.0` (exactly this one) in `.env`. `:edge` follows the development branch – only for trying out what is not released yet.
+- **Versions:** `docker-compose.yml` uses `ghcr.io/mhoenes/sortroom:latest`, the latest release. To stay on one version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.26` (only patch updates) or `:0.26.0` (exactly this one) in `.env`. `:edge` follows the development branch – only for trying out what is not released yet.
 - **Minor versions:** read [[Upgrading]] before you update to a new minor version.
 
 ## Backup

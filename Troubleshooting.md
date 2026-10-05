@@ -3,6 +3,11 @@
 - **Jobs from the admin UI:** every job started in the UI shows its log on its own page. You find it under Maintenance → *Recent jobs*.
 - **Scheduled runs:** they log to `logs/sortroom.log` and to `docker compose logs -f sortroom` (`docker logs -f sortroom` without Compose). The overview's *Recent runs* shows their result.
 
+## Locked out of the login
+
+**"Too many failed logins" although you typed the right password once**
+Behind a reverse proxy in another container Sortroom counts all logins as coming from the proxy, so wrong passwords from anywhere count against you. **Global settings → Sessions** names the proxy's address when that is the case; set `FORWARDED_ALLOW_IPS=<that address>` in `.env` and restart the container (see *Keep the admin UI private* on [[Installation]]). The lock ends by itself after 15 minutes, or by restarting the container.
+
 ## Files and permissions
 
 **A page says it is read-only, or saving fails with "not writable"**

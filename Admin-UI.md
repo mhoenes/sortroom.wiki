@@ -30,6 +30,8 @@ Everything Sortroom processed, with the sender's display name beside the address
 - **Valid until** – set or clear an offer's expiry date.
 - **Create a sender rule** – from the mail's sender.
 
+**Several mails at once.** Each mail has a box (a deleted one doesn't), and the box in the header chooses the whole page; on a phone **Choose mails** switches the boxes on, and a tap on a row chooses it. While some are chosen, a bar shows how many and offers **Accept suggestions** (each mail goes to the folder of its suggested category; a mail already sorted, or whose category has no folder, stays), **Move to …** (one category or the inbox), **Star**, **Remove star** and **Clear**. Moving asks first, with how many. All of it uses one IMAP session; the result is one sentence (*2 mails moved, 1 not found …*), and what didn't work stays chosen. Moving counts as a correction of the model's decision, like for a single mail.
+
 ## Subscriptions
 
 The senders whose mails carry an unsubscribe link (the `List-Unsubscribe` header), by the number of mails in the last 90 days, with their name, most frequent category and last mail. You can search for a name or address and filter by category and status:
