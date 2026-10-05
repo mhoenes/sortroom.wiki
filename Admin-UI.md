@@ -14,7 +14,7 @@ The sidebar lists your mailboxes; the badge shows how many mails are waiting for
 - the received mail of the last 7 days by folder; each bar opens those mails
 - the runs: today in one line (runs, mails moved, errors), the runs worth a look of the last 7 days (with errors, and everything but scheduled runs) with their messages and **Undo …**, and the latest runs folded (see [[Schedule and maintenance]])
 
-**All mailboxes** at the top of the sidebar has a card per mailbox, the ones with an open error first, with its error and the way out. A line below the title sums up sorted today, to review and the cost. A card's button is **Review (n)** when there is something to review, and says when a mailbox has no login yet.
+**All mailboxes** at the top of the sidebar has a card per mailbox, the ones with an open error first, with its error and the way out. A line below the title sums up sorted today, to review and the cost. A card's button is **Review (n)** when there is something to review; a mailbox without a login says *Not set up* and offers **Add the login**, and a notice on top says when no API key for the AI service is saved (nothing is sorted then). **Add mailbox** is in the header, on a phone below the cards.
 
 ## Mails
 

@@ -1,6 +1,12 @@
 Sortroom is in beta. A new **minor** version (e.g. 0.11 → 0.12) can change settings, files or the HTTP API in a way that needs action after the update. Every such change is listed here, newest first. **Patch** versions (e.g. 0.12.0 → 0.12.1) need nothing.
 
-To update: `docker compose pull && docker compose up -d` – with `docker run`, see *Updating* on [[Installation]]. To stay on a version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.26` in `.env`.
+To update: `docker compose pull && docker compose up -d` – with `docker run`, see *Updating* on [[Installation]]. To stay on a version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.27` in `.env`.
+
+## To 0.27
+
+Nothing to do; the settings files and the log stay as they are.
+- **All mailboxes:** a long mailbox name stays in its card. A mailbox without a login shows *Not set up*, no figures, and *Add the login* as its button. A notice on top says when no API key for the AI service is saved, as then nothing is sorted. Only a figure that counts something is a link (the cost isn't one), the cards are as high as their content, and on a phone **Add mailbox** is below the cards.
+- **Daily summary mail:** each group (*To review*, *Starred* …) is a tinted band with an accent bar, so it is easy to see where a new group begins, and sender addresses no longer show as blue underlined links.
 
 ## To 0.26
 
