@@ -8,6 +8,9 @@
 **"Too many failed logins" although you typed the right password once**
 Behind a reverse proxy in another container Sortroom counts all logins as coming from the proxy, so wrong passwords from anywhere count against you. **Global settings → Sessions** names the proxy's address when that is the case; set `FORWARDED_ALLOW_IPS=<that address>` in `.env` and restart the container (see *Keep the admin UI private* on [[Installation]]). The lock ends by itself after 15 minutes, or by restarting the container.
 
+**`<defunct>` processes pile up in `docker top` or `ps`**
+Up to 0.27.1 the container's first process was the web server, which doesn't collect processes that end after their parent (the Docker health check's, for one). From 0.27.2 `tini` is PID 1 and does, so update the image and restart the container; the old entries go with the restart.
+
 ## Files and permissions
 
 **A page says it is read-only, or saving fails with "not writable"**
