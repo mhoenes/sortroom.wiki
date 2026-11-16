@@ -2,6 +2,10 @@ Sortroom is in beta. A new **minor** version (e.g. 0.11 → 0.12) can change set
 
 To update: `docker compose pull && docker compose up -d` – with `docker run`, see *Updating* on [[Installation]]. To stay on a version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.27` in `.env`.
 
+## To 0.27.3
+
+**Everybody has to log in once more** after this update. The session cookies are now signed with a random key, made once and kept in `secrets.toml` next to `config.toml` (`[ui] session_secret`), instead of one derived from the admin password. That file is in the backup like the rest of your secrets; losing the entry only logs everybody out. `SESSION_SECRET` in `.env` still overrides it. Where the file can't be written, logins end when the container restarts, and the log says so. A visitor who isn't logged in no longer sees the error page with the mailbox names for an unknown address; he is sent to the login.
+
 ## To 0.27
 
 Nothing to do; the settings files and the log stay as they are.
