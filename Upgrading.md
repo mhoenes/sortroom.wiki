@@ -1,6 +1,12 @@
 Sortroom is in beta. A new **minor** version (e.g. 0.11 → 0.12) can change settings, files or the HTTP API in a way that needs action after the update. Every such change is listed here, newest first. **Patch** versions (e.g. 0.12.0 → 0.12.1) need nothing.
 
-To update: `docker compose pull && docker compose up -d` – with `docker run`, see *Updating* on [[Installation]]. To stay on a version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.27` in `.env`.
+To update: `docker compose pull && docker compose up -d` – with `docker run`, see *Updating* on [[Installation]]. To stay on a version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.28` in `.env`.
+
+## To 0.28
+
+Nothing to do; the first start after the update does the work itself.
+- **The log gets indexes.** Each mailbox's `state.db` is brought up to date once, when it is first opened (by the schedule or a page): it takes a fraction of a second for a log of tens of thousands of mails (0.4 s for 100,000) and makes the file about a quarter larger. In return the sidebar's counts and the lists by period no longer read the whole log: 147 ms became 2 ms per mailbox and click with 100,000 mails. Like every log step it can't be undone: a log from 0.28 isn't opened by an older Sortroom (*the log is from a newer Sortroom*), so keep that in mind before going back to a pinned older version.
+- **Security headers.** Every response now says that no other site may show the UI in a frame, and the pages aren't stored by the browser, so the back button after logging out doesn't show subjects and senders again (a page you go *Back* to is fetched again). A form posted with an invalid token (even one with an umlaut) is refused with *Form expired* instead of an error.
 
 ## To 0.27.3
 
