@@ -46,7 +46,7 @@ Logins and the API key are **not** set here but in the UI. See [[Mailboxes and f
 Everything `docker-compose.yml` sets up also works with a plain `docker run`, e.g. for a NAS UI or a container manager without Compose. Get `.env` and `config/config.toml` as in step 1 (`docker-compose.yml` isn't needed) and set `ADMIN_PASSWORD` in `.env`. Then, in the `sortroom` folder:
 
 ```sh
-docker run -d --name sortroom --restart unless-stopped \
+docker run -d --name sortroom --restart unless-stopped --stop-timeout 30 \
   -p 8765:8765 \
   --env-file .env -e TZ=Europe/Berlin \
   -v "$PWD/config:/app/config" \
@@ -55,9 +55,10 @@ docker run -d --name sortroom --restart unless-stopped \
   ghcr.io/mhoenes/sortroom:latest
 ```
 
+- `--stop-timeout 30` gives a run in progress up to 30 seconds to finish and log what it has when the container is stopped (Docker's default is 10; `docker-compose.yml` sets `stop_grace_period: 30s` for the same reason).
 - `-p 8765:8765` publishes the admin UI; `-p 127.0.0.1:8765:8765` only on the host itself (see *Keep the admin UI private*). `UI_PORT` in `.env` only applies to Compose: change the first number here instead.
 - `TZ` is your time zone.
-- The image is named on the command line; `SORTROOM_IMAGE` in `.env` only applies to Compose. Pin a version the same way, e.g. `ghcr.io/mhoenes/sortroom:0.28`.
+- The image is named on the command line; `SORTROOM_IMAGE` in `.env` only applies to Compose. Pin a version the same way, e.g. `ghcr.io/mhoenes/sortroom:0.29`.
 - Another user than 1000: `PUID` and `PGID` in `.env`, or `-e PUID=1002 -e PGID=1002`.
 - Keep the command, e.g. in a file `run.sh`: you need it again for every update.
 
@@ -86,7 +87,7 @@ docker rm -f sortroom
 sh run.sh   # the docker run command from above
 ```
 
-- **Versions:** `docker-compose.yml` uses `ghcr.io/mhoenes/sortroom:latest`, the latest release. To stay on one version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.26` (only patch updates) or `:0.28.0` (exactly this one) in `.env`. `:edge` follows the development branch – only for trying out what is not released yet.
+- **Versions:** `docker-compose.yml` uses `ghcr.io/mhoenes/sortroom:latest`, the latest release. To stay on one version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.26` (only patch updates) or `:0.29.0` (exactly this one) in `.env`. `:edge` follows the development branch – only for trying out what is not released yet.
 - **Minor versions:** read [[Upgrading]] before you update to a new minor version.
 
 ## Backup

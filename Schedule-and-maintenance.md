@@ -106,7 +106,7 @@ Set them up under **Rules → Deletion rules**, one row per folder:
 
 The rules run **once a day** by themselves for every mailbox that has any, independent of the sorting schedule, and by hand under **Maintenance → Apply the deletion rules**. Try them first with **Dry run** below the table on the Rules page: it takes the rules as they are in the table, saved or not, and lists per rule how many mails would go, with a few of them (date, sender, subject). Nothing is moved.
 
-- **The trash folder** is the one the server marks as trash (`\Trash`), otherwise found by its name ("Trash", "Papierkorb", "Deleted Items" …). Without one, the rules don't run and the job says why.
+- **The trash folder** is the one the server marks as trash (`\Trash`), otherwise found by its name ("Trash", "Papierkorb", "Deleted Items" …) – the one nearest the top, so a folder of your own such as `Projekte/Papierkorb` doesn't count. Without one, or with several equally likely, the rules don't run and the job says why.
 - **At most 1000 mails per run**; the rest follows the next day.
 - Mails a rule moved count as "no longer in the mailbox" in the log. The run shows up in the run log as *Deletion rules*.
 - New mailboxes start without rules.

@@ -1,6 +1,14 @@
 Sortroom is in beta. A new **minor** version (e.g. 0.11 → 0.12) can change settings, files or the HTTP API in a way that needs action after the update. Every such change is listed here, newest first. **Patch** versions (e.g. 0.12.0 → 0.12.1) need nothing.
 
-To update: `docker compose pull && docker compose up -d` – with `docker run`, see *Updating* on [[Installation]]. To stay on a version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.28` in `.env`.
+To update: `docker compose pull && docker compose up -d` – with `docker run`, see *Updating* on [[Installation]]. To stay on a version, set `SORTROOM_IMAGE=ghcr.io/mhoenes/sortroom:0.29` in `.env`.
+
+## To 0.29
+
+Nothing is needed; two things are worth a look.
+- **Stopping the container.** A run cut off in the middle used to leave mail moved but missing from the log. Now each batch is logged as soon as it has moved, and a stopping Sortroom stops asking the model, applies what it has and waits up to 25 seconds for the runs. `docker-compose.yml` sets `stop_grace_period: 30s`; **if you keep your own Compose file or use `docker run`**, add that (`--stop-timeout 30` for `docker run`), or Docker ends the container after its default 10 seconds.
+- **`/health` no longer says `busy`.** It answers `{"status": "ok"}` and nothing else; whether a mailbox is busy is in `GET /mailboxes` (with the token). The container's health check is unaffected.
+
+New and off by default: **Settings → Log → Forget mails after** and the category setting **Dangerous mail** (below). Also: a deletion rule's trash folder is now the shallowest folder with a trash name, and the rules don't run when several are equally likely (the job says which); the base image of the container is pinned by digest.
 
 ## To 0.28
 

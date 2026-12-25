@@ -41,7 +41,7 @@ The senders whose mails carry an unsubscribe link (the `List-Unsubscribe` header
 Each sender has one **Unsubscribe**:
 - Where the sender offers one-click unsubscribe (RFC 8058), Sortroom sends the request after you confirm; the confirmation names the server it goes to. It only goes to public https addresses, never into your own network. See [PRIVACY.md](https://github.com/mhoenes/sortroom/blob/main/PRIVACY.md).
 - Otherwise it opens the sender's unsubscribe page or mail; afterwards the row asks **Done?** to **Mark as unsubscribed**. That and *or by mail* are also behind **⋯**.
-- Senders whose mail was sorted as suspicious get no Unsubscribe: it would only tell them the address is read.
+- Senders whose mail was sorted into a category marked *Dangerous mail* (standard: suspicious / verdaechtig) get no Unsubscribe: it would only tell them the address is read.
 
 The status shows **Unsubscribed** with the date and, if mail still comes, how many since; **Not unsubscribed** takes the mark back. Below the category: the sender rule that applies, or **Create a rule**, which opens [Rules](#rules) with a new row for the address to check and save. After an action the page comes back at the sender's row, with how it went.
 
@@ -78,6 +78,7 @@ Runs by hand and repairs, each as a background job with its own log. Every task 
 - **Connection** – IMAP server, port and inbox; sign-in method (password, Google or Microsoft), user, password or OAuth client. **Check connection** logs in with the values in the form and lists the target folders – it saves nothing. **Save & sign in** (Google, Microsoft) saves first, because the sign-in comes back to the stored app.
 - **Sorting** – thresholds (minimum confidence, star, time-limited offer), runs (waiting time, look-back, max. mails per run), the default folder for expired mail.
 - **Schedule** – automatic sorting and reconcile, one line each.
+- **Log** – *Forget mails after*: the reconcile removes mails sorted longer ago from the log (6 months at the earliest; *keep everything* by default). Mails still in the inbox for review stay, and a forgotten mail that is put back into the inbox is sorted again. The *All* period and the cost totals then cover only what the log still holds.
 - **Delete mailbox** at the end.
 
 **Save settings** stays at the bottom of the window and stands out once something changed; a form with unsaved changes says so, and leaving the page asks first. An error about one field shows at that field.

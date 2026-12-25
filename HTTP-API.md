@@ -28,10 +28,10 @@ The API is served on the same port as the admin UI (8765).
 ### `GET /health`
 
 ```json
-{"status": "ok", "busy": false}
+{"status": "ok"}
 ```
 
-`busy` is true while a run holds a mailbox's lock.
+Whether a mailbox is busy is in `GET /mailboxes`.
 
 ### `GET /mailboxes`
 

@@ -53,6 +53,8 @@ The overview shows a **Suggestions** card when your corrections point to somethi
 
 After you **move** a mail on the Mails page, its detail offers **Always for this sender?** with the new category chosen.
 
+**Dangerous mail** marks a category for phishing and scams (`danger = true` in the file): its mails are red on the Mails page and its senders get no Unsubscribe. Standard for suspicious / verdaechtig, also after a mailbox from before 0.29; renaming the key keeps it.
+
 Categories can be added, renamed or deleted freely. Renaming a key keeps the log in line (see [[Schedule and maintenance]]).
 
 ## Sender rules
